@@ -1,0 +1,103 @@
+---
+import type { ProductCard as ProductCardProps } from '@lib/types';
+
+type Props = ProductCardProps;
+
+const { title, description, icon, iconAlt, href, ctaText } = Astro.props;
+---
+
+<article class="product-card">
+  <a href={href} class="product-card__link" aria-label={title}>
+    <div class="product-card__icon">
+      <img src={icon} alt={iconAlt} width="96" height="96" loading="lazy" aria-hidden="true" />
+    </div>
+    <h3 class="product-card__title">{title}</h3>
+    <p class="product-card__description">{description}</p>
+    <span class="product-card__cta">{ctaText}</span>
+  </a>
+</article>
+
+<style>
+  .product-card {
+    background-color: var(--color-white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition-base);
+    height: 100%;
+  }
+
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .product-card__link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: var(--spacing-8);
+    text-decoration: none;
+    color: inherit;
+    height: 100%;
+  }
+
+  .product-card__icon {
+    margin-bottom: var(--spacing-6);
+    width: 96px;
+    height: 96px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .product-card__icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: var(--transition-base);
+  }
+
+  .product-card:hover .product-card__icon img {
+    transform: scale(1.1);
+  }
+
+  .product-card__title {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-gray-800);
+    margin-bottom: var(--spacing-4);
+  }
+
+  .product-card__description {
+    font-size: var(--font-size-base);
+    color: var(--color-gray-600);
+    line-height: var(--line-height-relaxed);
+    margin-bottom: var(--spacing-6);
+    flex: 1;
+  }
+
+  .product-card__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-primary);
+    transition: var(--transition-base);
+  }
+
+  .product-card__cta::after {
+    content: '→';
+    transition: var(--transition-base);
+  }
+
+  .product-card:hover .product-card__cta {
+    color: var(--color-primary-dark);
+  }
+
+  .product-card:hover .product-card__cta::after {
+    transform: translateX(4px);
+  }
+</style>

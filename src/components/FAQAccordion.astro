@@ -1,0 +1,246 @@
+---
+import type { FAQItem } from '@lib/types';
+
+interface Props {
+  items: FAQItem[];
+  title?: string;
+}
+
+const { items, title = 'Häufig gestellte Fragen' } = Astro.props;
+---
+
+<section class="faq-section">
+  <div class="container">
+    <h2 class="faq-title">{title}</h2>
+    
+    <div class="faq-accordion">
+      {items.map((item) => (
+        <article class="faq-item" data-faq-item>
+          <button 
+            class="faq-question" 
+            aria-expanded="false"
+            aria-controls={`faq-answer-${item.id}`}
+            data-faq-button
+          >
+            <span>{item.question}</span>
+            <svg 
+              class="faq-icon" 
+              width="24" 
+              height="24" 
+              viewBox="0 0 24 24" 
+              fill="none" 
+              stroke="currentColor" 
+              stroke-width="2" 
+              stroke-linecap="round" 
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div 
+            class="faq-answer" 
+            id={`faq-answer-${item.id}`}
+            hidden
+          >
+            <div class="faq-answer-content" set:html={item.answer} />
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-section {
+    padding: var(--spacing-20) 0;
+    background-color: var(--color-gray-50);
+  }
+
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-4);
+  }
+
+  .faq-title {
+    text-align: center;
+    font-size: var(--font-size-4xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-gray-900);
+    margin-bottom: var(--spacing-12);
+  }
+
+  .faq-accordion {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+  }
+
+  .faq-item {
+    background-color: var(--color-white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    transition: var(--transition-base);
+  }
+
+  .faq-item:hover {
+    box-shadow: var(--shadow-md);
+  }
+
+  .faq-question {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-4);
+    padding: var(--spacing-6);
+    background: none;
+    border: none;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-gray-900);
+    text-align: left;
+    cursor: pointer;
+    transition: var(--transition-base);
+  }
+
+  .faq-question:hover {
+    color: var(--color-primary);
+  }
+
+  .faq-question:focus {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+  }
+
+  .faq-icon {
+    flex-shrink: 0;
+    color: var(--color-primary);
+    transition: transform var(--transition-base);
+  }
+
+  .faq-question[aria-expanded="true"] .faq-icon {
+    transform: rotate(180deg);
+  }
+
+  .faq-answer {
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .faq-answer[hidden] {
+    display: block;
+    max-height: 0;
+    opacity: 0;
+  }
+
+  .faq-answer:not([hidden]) {
+    max-height: 1000px;
+    opacity: 1;
+  }
+
+  .faq-answer-content {
+    padding: 0 var(--spacing-6) var(--spacing-6) var(--spacing-6);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-relaxed);
+    color: var(--color-gray-700);
+  }
+
+  .faq-answer-content :global(p) {
+    margin-bottom: var(--spacing-4);
+  }
+
+  .faq-answer-content :global(p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .faq-answer-content :global(ul),
+  .faq-answer-content :global(ol) {
+    margin: var(--spacing-4) 0;
+    padding-left: var(--spacing-6);
+  }
+
+  .faq-answer-content :global(li) {
+    margin-bottom: var(--spacing-2);
+  }
+
+  .faq-answer-content :global(strong) {
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-gray-900);
+  }
+
+  @media (max-width: 768px) {
+    .faq-section {
+      padding: var(--spacing-12) 0;
+    }
+
+    .faq-title {
+      font-size: var(--font-size-3xl);
+      margin-bottom: var(--spacing-8);
+    }
+
+    .faq-question {
+      font-size: var(--font-size-base);
+      padding: var(--spacing-4);
+    }
+
+    .faq-answer-content {
+      padding: 0 var(--spacing-4) var(--spacing-4) var(--spacing-4);
+      font-size: var(--font-size-sm);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq-icon,
+    .faq-answer {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  // FAQ Accordion Interaction
+  document.addEventListener('DOMContentLoaded', () => {
+    const faqButtons = document.querySelectorAll('[data-faq-button]');
+    
+    faqButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const expanded = button.getAttribute('aria-expanded') === 'true';
+        const answerId = button.getAttribute('aria-controls');
+        const answer = answerId ? document.getElementById(answerId) : null;
+        
+        if (!answer) return;
+        
+        // Toggle current item
+        button.setAttribute('aria-expanded', String(!expanded));
+        answer.hidden = expanded;
+      });
+    });
+    
+    // Keyboard navigation
+    faqButtons.forEach((button, index) => {
+      button.addEventListener('keydown', (e: Event) => {
+        const keyEvent = e as KeyboardEvent;
+        if (keyEvent.key === 'ArrowDown') {
+          keyEvent.preventDefault();
+          const nextButton = faqButtons[index + 1] as HTMLElement | undefined;
+          nextButton?.focus();
+        } else if (keyEvent.key === 'ArrowUp') {
+          keyEvent.preventDefault();
+          const prevButton = faqButtons[index - 1] as HTMLElement | undefined;
+          prevButton?.focus();
+        } else if (keyEvent.key === 'Home') {
+          keyEvent.preventDefault();
+          (faqButtons[0] as HTMLElement).focus();
+        } else if (keyEvent.key === 'End') {
+          keyEvent.preventDefault();
+          (faqButtons[faqButtons.length - 1] as HTMLElement).focus();
+        }
+      });
+    });
+  });
+</script>

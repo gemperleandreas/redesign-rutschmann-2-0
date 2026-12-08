@@ -1,0 +1,28 @@
+{
+  "name": "redesign-rutschmann-2-0",
+  "type": "module",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Rutschmann.swiss Redesign Demo – Astro + TypeScript Prototype",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.10",
+    "@astrojs/sitemap": "^3.7.3",
+    "astro": "^5.16.6",
+    "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "eslint": "^9.39.2",
+    "eslint-plugin-astro": "^1.5.0",
+    "lightningcss": "^1.30.2",
+    "typescript-eslint": "^8.50.0"
+  }
+}

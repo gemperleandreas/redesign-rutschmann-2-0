@@ -1,0 +1,382 @@
+---
+import { footerNavigation } from '@data/navigation';
+import type { FooterNavigation } from '@lib/types';
+
+const footer: FooterNavigation = footerNavigation;
+---
+
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <!-- Spalte 1: Produktseiten -->
+      <div class="footer-column">
+        <h3 class="footer-column__title">{footer.produktseiten.title}</h3>
+        <ul class="footer-nav">
+          {footer.produktseiten.links.map((link) => (
+            <li>
+              <a href={link.href} class="footer-link">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      
+      <!-- Spalte 2: Schnellzugriff -->
+      <div class="footer-column">
+        <h3 class="footer-column__title">{footer.schnellzugriff.title}</h3>
+        <ul class="footer-nav">
+          {footer.schnellzugriff.links.map((link) => (
+            <li>
+              <a href={link.href} class="footer-link">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      
+      <div class="footer-contact-pair">
+        <!-- Spalte 3: Kontakt -->
+        <div class="footer-column footer-column--contact">
+          <h3 class="footer-column__title">Rutschmann AG</h3>
+          <address class="footer-contact">
+            <p>Uesslingerstrasse 22</p>
+            <p>CH-8548 Ellikon an der Thur /ZH</p>
+            <p>
+              Tel:
+              <a href="tel:+41523690069" class="footer-link">052 369 00 69</a>
+            </p>
+            <p>
+              E-Mail:
+              <a href="mailto:info@rutschmann.swiss" class="footer-link">info@rutschmann.swiss</a>
+            </p>
+          </address>
+        </div>
+
+        <!-- Spalte 4: Social -->
+        <div class="footer-column footer-column--social">
+          <ul class="footer-social">
+            <li>
+              <a
+                href="https://www.facebook.com/rutschmannag/"
+                class="footer-social__link"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+              >
+                <img
+                  src="/img/icons/icon-fb-white-in-circle.png"
+                  alt=""
+                  width="40"
+                  height="40"
+                />
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.instagram.com/rutschmann_ag/"
+                class="footer-social__link"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+              >
+                <img
+                  src="/img/icons/Icon-Instagram-In-circle.png"
+                  alt=""
+                  width="40"
+                  height="40"
+                />
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.linkedin.com/company/rutschmann-ag/"
+                class="footer-social__link"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+              >
+                <img
+                  src="/img/icons/icon-linkedin-white-in-circle.png"
+                  alt=""
+                  width="40"
+                  height="40"
+                />
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Footer Bottom -->
+  <div class="footer-bottom">
+    <div class="container">
+      <p class="footer-copyright">{footer.copyright}</p>
+      <ul class="footer-legal">
+        {footer.legal.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="footer-legal-link"
+              {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background-color: var(--color-gray-900);
+    color: var(--color-gray-300);
+    padding: var(--section-padding-y) 0 0;
+  }
+
+  @media (max-width: 767px) {
+    .site-footer {
+      padding: var(--section-padding-y-mobile) 0 0;
+    }
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--grid-gap-xl);
+    margin-bottom: var(--spacing-16);
+  }
+
+  @media (min-width: 640px) {
+    .footer-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .footer-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .footer-column__title {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-white);
+    margin-bottom: var(--spacing-4);
+  }
+
+  .footer-nav {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .footer-nav li {
+    margin-bottom: var(--spacing-2);
+  }
+
+  .footer-link {
+    color: var(--color-gray-300);
+    text-decoration: none;
+    font-size: var(--font-size-base);
+    transition: var(--transition-base);
+  }
+
+  .footer-link:hover {
+    color: var(--color-primary);
+  }
+
+  .footer-contact-pair {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--grid-gap-xl);
+    align-self: start;
+    align-items: stretch;
+  }
+
+  @media (min-width: 640px) {
+    .footer-contact-pair {
+      grid-column: 1 / -1;
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .footer-contact-pair {
+      grid-column: span 2;
+    }
+  }
+
+  .footer-column--social {
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .footer-contact {
+    font-style: normal;
+    font-size: 16px;
+    line-height: var(--line-height-relaxed);
+    margin: 0;
+    color: var(--color-gray-300);
+  }
+
+  .footer-contact p {
+    margin: 0 0 var(--spacing-1);
+    color: var(--color-gray-300);
+    font-size: 16px;
+  }
+
+  .footer-column--contact .footer-column__title {
+    font-size: 18px;
+  }
+
+  .footer-column--contact .footer-link {
+    color: var(--color-gray-300);
+    font-size: 16px;
+  }
+
+  .footer-column--contact .footer-link:hover {
+    color: var(--color-white);
+  }
+
+  .footer-contact p:last-child {
+    margin-bottom: 0;
+  }
+
+  .footer-social {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--spacing-3);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .footer-social__link {
+    display: block;
+    line-height: 0;
+    opacity: 0.9;
+    transition: var(--transition-base);
+  }
+
+  .footer-social__link:hover {
+    opacity: 1;
+  }
+
+  .footer-social__link img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+  }
+
+  .footer-link--cta {
+    display: inline-block;
+    margin-top: var(--spacing-4);
+    color: var(--color-primary);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .footer-description {
+    font-size: var(--font-size-sm);
+    color: var(--color-gray-400);
+    line-height: var(--line-height-relaxed);
+    margin-bottom: var(--spacing-4);
+  }
+
+  .footer-awards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-4);
+    margin-bottom: var(--spacing-4);
+  }
+
+  .award-item {
+    margin: 0;
+  }
+
+  .award-item img {
+    width: 100%;
+    height: auto;
+    filter: grayscale(100%) brightness(1.5);
+    transition: var(--transition-base);
+  }
+
+  .award-item img:hover {
+    filter: grayscale(0%) brightness(1);
+  }
+
+  .btn {
+    display: inline-block;
+    padding: var(--spacing-3) var(--spacing-6);
+    font-weight: var(--font-weight-semibold);
+    text-align: center;
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    transition: var(--transition-base);
+    cursor: pointer;
+    border: 2px solid transparent;
+    font-size: var(--font-size-base);
+  }
+
+  .btn--secondary {
+    background-color: transparent;
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+  }
+
+  .btn--secondary:hover {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+  }
+
+  .footer-bottom {
+    border-top: 1px solid var(--color-gray-800);
+    padding: var(--spacing-6) 0;
+  }
+
+  .footer-bottom .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-4);
+  }
+
+  @media (min-width: 768px) {
+    .footer-bottom .container {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+  }
+
+  .footer-copyright {
+    font-size: var(--font-size-sm);
+    color: var(--color-gray-500);
+    margin: 0;
+  }
+
+  .footer-legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-6);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .footer-legal-link {
+    font-size: var(--font-size-sm);
+    color: var(--color-gray-500);
+    text-decoration: none;
+    transition: var(--transition-base);
+  }
+
+  .footer-legal-link:hover {
+    color: var(--color-primary);
+  }
+</style>

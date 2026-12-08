@@ -1,0 +1,290 @@
+---
+interface Props {
+  title?: string | string[];
+  subtitle?: string;
+  description?: string;
+  ariaLabel?: string;
+  imageAlt?: string;
+  minHeight?: string;
+  /** Mobile: untere 75 % stärker abdunkeln (z. B. Kontaktseite) */
+  mobileBottomOverlay?: boolean;
+}
+
+const {
+  title = ['EINFACH', 'BESSER LEBEN'],
+  subtitle = 'MIT DER NR. 1 IM INSEKTENSCHUTZ',
+  description = 'Das Leben kann so schön sein.\nGeniessen Sie es.',
+  ariaLabel = 'Willkommen',
+  imageAlt = 'Kind berührt ein Insektenschutzgewebe an einem Fenster',
+  minHeight,
+  mobileBottomOverlay = false
+} = Astro.props;
+
+const titleLines = Array.isArray(title) ? title : [title];
+const descriptionLines = description.split('\n');
+---
+
+<section
+  class="home-hero"
+  class:list={{
+    'home-hero--custom-height': Boolean(minHeight),
+    'home-hero--mobile-bottom-heavy': mobileBottomOverlay
+  }}
+  style={minHeight ? `--home-hero-min-height: ${minHeight};` : undefined}
+  aria-label={ariaLabel}
+>
+  <div class="home-hero__media">
+    <img
+      src="/img/neher_02.webp"
+      alt={imageAlt}
+      width="2400"
+      height="1600"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+  </div>
+  <div class="home-hero__overlay" aria-hidden="true"></div>
+
+  <div class="home-hero__content">
+    <div class="container">
+      <div class="home-hero__inner">
+        <h1 class="home-hero__title">
+          {titleLines.map((line) => (
+            <span>{line}</span>
+          ))}
+        </h1>
+
+        <div class="home-hero__accent" aria-hidden="true">
+          <span class="home-hero__accent-line"></span>
+        </div>
+
+        {subtitle && <p class="home-hero__subtitle">{subtitle}</p>}
+
+        {description && (
+          <p class="home-hero__description">
+            {descriptionLines.map((line, index) => (
+              <>
+                {index > 0 && <br />}
+                {line}
+              </>
+            ))}
+          </p>
+        )}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .home-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: clamp(600px, 72vh, 720px);
+    overflow: hidden;
+    color: var(--color-white);
+  }
+
+  .home-hero--custom-height {
+    min-height: var(--home-hero-min-height);
+    height: var(--home-hero-min-height);
+  }
+
+  .home-hero__media,
+  .home-hero__overlay {
+    position: absolute;
+    inset: 0;
+  }
+
+  .home-hero__media {
+    z-index: 0;
+  }
+
+  .home-hero__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Hände + Gewebe rechts sichtbar halten */
+    object-position: 70% 42%;
+    display: block;
+  }
+
+  .home-hero__overlay {
+    z-index: 1;
+    background: linear-gradient(
+      90deg,
+      rgba(8, 18, 24, 0.88) 0%,
+      rgba(8, 18, 24, 0.62) 28%,
+      rgba(8, 18, 24, 0.22) 48%,
+      rgba(8, 18, 24, 0) 55%,
+      rgba(8, 18, 24, 0) 100%
+    );
+    pointer-events: none;
+  }
+
+  .home-hero__content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: var(--spacing-16) 0;
+  }
+
+  .home-hero__content .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-6);
+    width: 100%;
+  }
+
+  .home-hero__inner {
+    max-width: 640px;
+  }
+
+  .home-hero__title {
+    margin: 0;
+    font-family: var(--font-headings);
+    font-size: clamp(48px, 5vw, 72px);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--color-white);
+    text-transform: uppercase;
+  }
+
+  .home-hero__title span {
+    display: block;
+  }
+
+  .home-hero__accent {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: var(--spacing-5) 0 var(--spacing-5);
+  }
+
+  .home-hero__accent-line {
+    display: block;
+    width: 80px;
+    height: 4px;
+    border-radius: 2px;
+    background-color: var(--color-primary);
+  }
+
+  .home-hero__subtitle {
+    margin: 0 0 var(--spacing-6);
+    font-family: var(--font-primary);
+    font-size: clamp(0.95rem, 1.4vw, 1.125rem);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+  }
+
+  .home-hero__description {
+    margin: 0;
+    font-family: var(--font-primary);
+    font-size: clamp(1.125rem, 1.5vw, 1.5rem);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-relaxed);
+    color: var(--color-white);
+  }
+
+  /* Tablet */
+  @media (max-width: 1024px) {
+    .home-hero:not(.home-hero--custom-height) {
+      min-height: clamp(550px, 70vh, 620px);
+    }
+
+    .home-hero__media img {
+      object-position: 66% 40%;
+    }
+
+    .home-hero__overlay {
+      background: linear-gradient(
+        90deg,
+        rgba(8, 18, 24, 0.9) 0%,
+        rgba(8, 18, 24, 0.65) 30%,
+        rgba(8, 18, 24, 0.25) 48%,
+        rgba(8, 18, 24, 0) 55%,
+        rgba(8, 18, 24, 0) 100%
+      );
+    }
+
+    .home-hero__title {
+      font-size: clamp(42px, 5.5vw, 60px);
+    }
+  }
+
+  /* Smartphone */
+  @media (max-width: 768px) {
+    .home-hero:not(.home-hero--custom-height) {
+      min-height: 600px;
+      align-items: flex-end;
+    }
+
+    .home-hero--custom-height {
+      align-items: flex-end;
+    }
+
+    .home-hero__media img {
+      object-position: 62% 38%;
+    }
+
+    .home-hero__overlay {
+      background: linear-gradient(
+        180deg,
+        rgba(8, 18, 24, 0) 0%,
+        rgba(8, 18, 24, 0) 50%,
+        rgba(8, 18, 24, 0.45) 72%,
+        rgba(8, 18, 24, 0.82) 88%,
+        rgba(8, 18, 24, 0.92) 100%
+      );
+    }
+
+    .home-hero--mobile-bottom-heavy .home-hero__overlay {
+      background: linear-gradient(
+        180deg,
+        rgba(8, 18, 24, 0) 0%,
+        rgba(8, 18, 24, 0.04) 25%,
+        rgba(8, 18, 24, 0.55) 40%,
+        rgba(8, 18, 24, 0.85) 70%,
+        rgba(8, 18, 24, 0.95) 100%
+      );
+    }
+
+    .home-hero__content {
+      padding: var(--spacing-12) 0 var(--spacing-10);
+    }
+
+    .home-hero__content .container {
+      padding: 0 22px;
+    }
+
+    .home-hero__inner {
+      max-width: none;
+    }
+
+    .home-hero__title {
+      font-size: clamp(36px, 11vw, 50px);
+    }
+
+    .home-hero__accent {
+      margin: var(--spacing-4) 0;
+    }
+
+    .home-hero__accent-line {
+      width: 64px;
+    }
+
+    .home-hero__subtitle {
+      margin-bottom: var(--spacing-4);
+      letter-spacing: 0.08em;
+      font-size: 0.875rem;
+    }
+
+    .home-hero__description {
+      font-size: 1.125rem;
+    }
+  }
+</style>

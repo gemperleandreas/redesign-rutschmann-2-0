@@ -1,0 +1,11 @@
+# robots.txt für Neher Insektenschutz Schweiz
+# https://neher-schweiz.ch
+
+User-agent: *
+Allow: /
+
+# Ausschluss von rechtlichen Seiten aus dem Index-Fokus (dennoch crawlbar)
+Disallow: /404
+
+# Sitemap
+Sitemap: https://neher-schweiz.ch/sitemap-index.xml

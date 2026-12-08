@@ -1,0 +1,286 @@
+---
+interface Props {
+  title: string;
+  subtitle?: string;
+  description?: string;
+  ctaPrimary?: {
+    text: string;
+    href: string;
+  };
+  ctaSecondary?: {
+    text: string;
+    href: string;
+  };
+  backgroundImage?: string;
+  backgroundImageAlt?: string;
+  overlay?: boolean;
+  backgroundColor?: string;
+  variant?: 'default' | 'simple';
+  titleColor?: string;
+  subtitleBold?: boolean;
+}
+
+const {
+  title,
+  subtitle,
+  description,
+  ctaPrimary,
+  ctaSecondary,
+  backgroundImage,
+  backgroundImageAlt = '',
+  overlay = true,
+  backgroundColor,
+  variant = 'default',
+  titleColor,
+  subtitleBold = false
+} = Astro.props;
+---
+
+<section 
+  class="hero" 
+  class:list={{ 
+    'hero--with-image': backgroundImage, 
+    'hero--overlay': overlay,
+    'hero--simple': variant === 'simple',
+    'hero--custom-bg': Boolean(backgroundColor) && !backgroundImage
+  }}
+  style={backgroundColor ? `background: ${backgroundColor};` : undefined}
+>
+  {backgroundImage && variant !== 'simple' && (
+    <div class="hero__background">
+      <img src={backgroundImage} alt={backgroundImageAlt} width="1920" height="800" loading="eager" />
+    </div>
+  )}
+  
+  <div class="hero__content">
+    <div class="container">
+      <h1 class="hero__title" style={titleColor ? `color: ${titleColor};` : undefined}>{title}</h1>
+      {subtitle && (
+        <p
+          class="hero__subtitle"
+          style={subtitleBold ? 'font-weight: var(--font-weight-bold);' : undefined}
+        >{subtitle}</p>
+      )}
+      {description && <p class="hero__description">{description}</p>}
+      
+      {(ctaPrimary || ctaSecondary) && (
+        <div class="hero__actions">
+          {ctaPrimary && (
+            <a href={ctaPrimary.href} class="btn btn--primary">
+              {ctaPrimary.text}
+            </a>
+          )}
+          {ctaSecondary && (
+            <a href={ctaSecondary.href} class="btn btn--secondary">
+              {ctaSecondary.text}
+            </a>
+          )}
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-primary) 100%);
+    padding: var(--spacing-20) 0;
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .hero--with-image {
+    background: var(--color-gray-900);
+  }
+
+  .hero__background {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .hero__background img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .hero--overlay .hero__background::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.4) 100%);
+  }
+
+  .hero__content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    color: var(--color-white);
+    text-align: center;
+  }
+
+  /* Simple Variant - für Produktseiten */
+  .hero--simple {
+    background: #d4e8e8;
+    padding: var(--spacing-20) 0;
+    min-height: auto;
+  }
+
+  .hero--simple .hero__content {
+    text-align: left;
+    color: var(--color-gray-900);
+  }
+
+  .hero--simple .hero__content .container {
+    max-width: 66.666%;
+    margin-left: 0;
+    margin-right: auto;
+  }
+
+  .hero--simple .hero__title {
+    font-size: var(--font-size-5xl);
+    font-weight: var(--font-weight-bold);
+    text-shadow: none;
+    margin-bottom: var(--spacing-4);
+    color: var(--color-gray-900);
+  }
+
+  .hero--simple .hero__subtitle {
+    font-size: var(--font-size-4xl);
+    font-weight: var(--font-weight-normal);
+    text-transform: none;
+    letter-spacing: normal;
+    opacity: 1;
+    margin-bottom: 0;
+    color: var(--color-gray-900);
+  }
+
+  /* Custom background (z. B. helle Gradients) */
+  .hero--custom-bg .hero__content {
+    color: var(--color-gray-900);
+  }
+
+  .hero--custom-bg .hero__title {
+    text-shadow: none;
+    color: var(--color-gray-900);
+  }
+
+  .hero--custom-bg .hero__subtitle,
+  .hero--custom-bg .hero__description {
+    opacity: 1;
+    color: var(--color-gray-800);
+  }
+
+  .hero__subtitle {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-medium);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: var(--spacing-4);
+    opacity: 0.9;
+  }
+
+  .hero__title {
+    font-size: var(--font-size-5xl);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+    margin-bottom: var(--spacing-6);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  }
+
+  .hero__description {
+    font-size: var(--font-size-xl);
+    line-height: var(--line-height-relaxed);
+    max-width: 800px;
+    margin: 0 auto var(--spacing-8);
+    opacity: 0.95;
+  }
+
+  .hero__actions {
+    display: flex;
+    gap: var(--spacing-4);
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-4) var(--spacing-8);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    transition: var(--transition-base);
+    cursor: pointer;
+    border: 2px solid transparent;
+  }
+
+  .btn--primary {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+  }
+
+  .btn--primary:hover {
+    background-color: var(--color-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .btn--secondary {
+    background-color: transparent;
+    color: var(--color-white);
+    border-color: var(--color-white);
+  }
+
+  .btn--secondary:hover {
+    background-color: var(--color-white);
+    color: var(--color-primary);
+  }
+
+  @media (max-width: 768px) {
+    .hero {
+      padding: var(--spacing-16) 0;
+      min-height: 400px;
+    }
+
+    .hero--simple {
+      padding: var(--spacing-12) 0;
+    }
+
+    .hero--simple .hero__content .container {
+      max-width: 100%;
+    }
+
+    .hero__title {
+      font-size: var(--font-size-3xl);
+    }
+
+    .hero--simple .hero__title {
+      font-size: var(--font-size-3xl);
+    }
+
+    .hero--simple .hero__subtitle {
+      font-size: var(--font-size-xl);
+    }
+
+    .hero__description {
+      font-size: var(--font-size-lg);
+    }
+
+    .hero__actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .btn {
+      width: 100%;
+    }
+  }
+</style>

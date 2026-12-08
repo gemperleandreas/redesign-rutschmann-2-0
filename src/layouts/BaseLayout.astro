@@ -1,0 +1,270 @@
+---
+import Header from '@components/Header.astro';
+import Footer from '@components/Footer.astro';
+import '@styles/tokens.css';
+import '@styles/global.css';
+import type { SEOData, StructuredData } from '@lib/types';
+
+interface Props {
+  seoData: SEOData;
+  structuredData?: StructuredData | StructuredData[];
+  class?: string;
+}
+
+const { seoData, structuredData, class: className } = Astro.props;
+
+const SITE_URL = (Astro.site?.toString().replace(/\/$/, '')) || 'https://neher-schweiz.ch';
+const canonicalHref = seoData.canonical || new URL(Astro.url.pathname, SITE_URL).toString();
+const ogImageURL = seoData.openGraph?.image
+  ? new URL(seoData.openGraph.image, SITE_URL).toString()
+  : `${SITE_URL}/og-image.jpg`;
+
+// Robots-Meta konsolidieren (Google akzeptiert nur ein <meta name="robots">)
+const robotsParts: string[] = [];
+robotsParts.push(seoData.noindex ? 'noindex' : 'index');
+robotsParts.push(seoData.nofollow ? 'nofollow' : 'follow');
+robotsParts.push('max-image-preview:large', 'max-snippet:-1');
+const robotsContent = robotsParts.join(', ');
+
+// Organization-Schema (immer vorhanden) für lokale Suche und Knowledge Graph
+const organizationSchema: StructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Neher Insektenschutz Schweiz',
+  alternateName: 'Neher Schweiz',
+  url: SITE_URL,
+  logo: `${SITE_URL}/img/logo.svg`,
+  description: 'Neher Insektenschutz Schweiz – massgefertigte Fliegengitter für Fenster, Türen und Lichtschächte. Fast unsichtbares Transpatec-Gewebe.',
+  address: {
+    '@type': 'PostalAddress',
+    addressCountry: 'CH'
+  },
+  areaServed: {
+    '@type': 'Country',
+    name: 'Schweiz'
+  }
+};
+
+// Structured-Data-Array normalisieren
+const schemaBlocks: StructuredData[] = [
+  organizationSchema,
+  ...(Array.isArray(structuredData) ? structuredData : structuredData ? [structuredData] : [])
+];
+---
+
+<!DOCTYPE html>
+<html lang="de-CH">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#5c9330" />
+    <meta name="format-detection" content="telephone=yes" />
+    
+    <!-- SEO Meta Tags -->
+    <title>{seoData.title}</title>
+    <meta name="description" content={seoData.description} />
+    {seoData.keywords && <meta name="keywords" content={seoData.keywords} />}
+    <meta name="author" content="Neher Insektenschutz Schweiz" />
+    <meta name="robots" content={robotsContent} />
+    <meta name="language" content="de-CH" />
+    <meta name="geo.region" content="CH" />
+    <meta name="geo.placename" content="Schweiz" />
+    <link rel="canonical" href={canonicalHref} />
+    <link rel="alternate" hreflang="de-CH" href={canonicalHref} />
+    <link rel="alternate" hreflang="x-default" href={canonicalHref} />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content={seoData.openGraph?.type || 'website'} />
+    <meta property="og:site_name" content="Neher Insektenschutz Schweiz" />
+    <meta property="og:locale" content="de_CH" />
+    <meta property="og:url" content={canonicalHref} />
+    <meta property="og:title" content={seoData.openGraph?.title || seoData.title} />
+    <meta property="og:description" content={seoData.openGraph?.description || seoData.description} />
+    <meta property="og:image" content={ogImageURL} />
+    {seoData.openGraph?.imageAlt && <meta property="og:image:alt" content={seoData.openGraph.imageAlt} />}
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonicalHref} />
+    <meta property="twitter:title" content={seoData.openGraph?.title || seoData.title} />
+    <meta property="twitter:description" content={seoData.openGraph?.description || seoData.description} />
+    <meta property="twitter:image" content={ogImageURL} />
+    
+    <!-- Preconnect for Performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    
+    <!-- Google Fonts: Roboto -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+
+    <!-- Structured Data (JSON-LD) -->
+    {schemaBlocks.map((schema) => (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+  <body class={className}>
+    <Header />
+    <main id="main-content" role="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style is:global>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    font-family: var(--font-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-white);
+    color: var(--color-gray-700);
+  }
+
+  main {
+    flex: 1;
+  }
+
+  .container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 var(--spacing-6);
+  }
+
+  @media (min-width: 768px) {
+    .container {
+      padding: 0 var(--spacing-8);
+    }
+  }
+
+  h1 {
+    font-size: var(--font-size-4xl);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tight);
+    color: var(--color-gray-900);
+  }
+
+  @media (min-width: 768px) {
+    h1 {
+      font-size: var(--font-size-5xl);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    h1 {
+      font-size: var(--font-size-6xl);
+    }
+  }
+
+  h2 {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+    color: var(--color-gray-800);
+  }
+
+  @media (min-width: 768px) {
+    h2 {
+      font-size: var(--font-size-4xl);
+    }
+  }
+
+  h3 {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-snug);
+    color: var(--color-gray-800);
+  }
+
+  @media (min-width: 768px) {
+    h3 {
+      font-size: var(--font-size-3xl);
+    }
+  }
+
+  h4 {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-snug);
+    color: var(--color-gray-700);
+  }
+
+  @media (min-width: 768px) {
+    h4 {
+      font-size: var(--font-size-2xl);
+    }
+  }
+
+  p {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-normal);
+    color: var(--color-gray-600);
+  }
+
+  @media (min-width: 768px) {
+    p {
+      font-size: var(--font-size-lg);
+      line-height: var(--line-height-relaxed);
+    }
+  }
+
+  a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: var(--transition-base);
+  }
+
+  a:hover {
+    color: var(--color-primary-dark);
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  button {
+    font-family: inherit;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>

@@ -1,0 +1,690 @@
+---
+import { mainNavigation } from '@data/navigation';
+import type { NavItem } from '@lib/types';
+---
+
+<header class="site-header" role="banner">
+  <div class="container">
+    <a href="/" class="logo" aria-label="Neher Insektenschutz Homepage">
+      <svg width="120" height="40" viewBox="0 0 120 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <text x="10" y="28" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#78BE20">NEHER</text>
+      </svg>
+      <span class="sr-only">Neher Insektenschutz Schweiz – Startseite</span>
+    </a>
+    
+    <nav class="main-nav" role="navigation" aria-label="Hauptnavigation">
+      <ul class="nav-list">
+        {mainNavigation.map((item: NavItem) => (
+          <li class="nav-item" class:list={{ 'has-dropdown': item.submenu, 'has-megamenu': item.megaMenu }}>
+            {item.submenu ? (
+              <>
+                <button 
+                  class="nav-link" 
+                  aria-expanded="false" 
+                  aria-haspopup="true"
+                  data-dropdown-toggle
+                >
+                  {item.label}
+                  <svg class="nav-icon" aria-hidden="true" width="12" height="8" viewBox="0 0 12 8">
+                    <path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="2" fill="none" />
+                  </svg>
+                </button>
+                {item.megaMenu ? (
+                  <div class="megamenu" role="menu">
+                    <div class="megamenu-container">
+                      <div class="megamenu-grid">
+                        {item.submenu.map((subItem: NavItem) => (
+                          <div class="megamenu-column">
+                            <a href={subItem.href} class="megamenu-heading">
+                              {subItem.icon && <img src={subItem.icon} alt="" class="megamenu-icon" />}
+                              <span>{subItem.label}</span>
+                            </a>
+                            {subItem.submenu && (
+                              <ul class="megamenu-list">
+                                {subItem.submenu.map((childItem) => (
+                                  <li>
+                                    <a href={childItem.href} class="megamenu-item">
+                                      {childItem.label}
+                                    </a>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <ul class="dropdown-menu" role="menu">
+                    {item.submenu.map((subItem) => (
+                      <li role="none">
+                        <a 
+                          href={subItem.href} 
+                          class="dropdown-item" 
+                          role="menuitem"
+                          aria-label={subItem.ariaLabel}
+                        >
+                          {subItem.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </>
+            ) : (
+              <a 
+                href={item.href} 
+                class="nav-link"
+                aria-label={item.ariaLabel}
+              >
+                {item.label}
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+    
+    <button 
+      class="mobile-menu-toggle" 
+      aria-label="Menü öffnen" 
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      data-mobile-menu-toggle
+    >
+      <span class="hamburger-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu" class="mobile-menu" aria-hidden="true" data-mobile-menu>
+  <div class="mobile-menu-backdrop" data-mobile-menu-backdrop aria-hidden="true"></div>
+  <div class="mobile-menu-panel" role="dialog" aria-modal="true" aria-label="Hauptnavigation">
+    <button 
+      class="mobile-menu-close" 
+      aria-label="Menü schliessen"
+      data-mobile-menu-close
+    >
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <path d="M18 6L6 18M6 6l12 12" stroke-width="2" stroke-linecap="round" />
+      </svg>
+    </button>
+    
+    <nav class="mobile-nav" role="navigation">
+      <ul class="mobile-nav-list">
+        {mainNavigation.map((item: NavItem) => (
+          <li class="mobile-nav-item" class:list={{ 'has-submenu': item.submenu }}>
+            {item.submenu ? (
+              <>
+                <button 
+                  class="mobile-nav-link" 
+                  aria-expanded="false"
+                  data-mobile-accordion-toggle
+                >
+                  {item.label}
+                  <svg class="mobile-nav-icon" aria-hidden="true" width="12" height="8" viewBox="0 0 12 8">
+                    <path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="2" fill="none" />
+                  </svg>
+                </button>
+                <ul class="mobile-submenu" aria-hidden="true">
+                  {item.submenu.map((subItem) => (
+                    <li class:list={{ 'has-nested': subItem.submenu }}>
+                      {subItem.submenu ? (
+                        <>
+                          <div class="mobile-submenu-parent">
+                            <a href={subItem.href} class="mobile-submenu-item">
+                              {subItem.label}
+                            </a>
+                            <button
+                              class="mobile-nested-toggle"
+                              type="button"
+                              aria-expanded="false"
+                              aria-label={`${subItem.label}: Unterpunkte anzeigen`}
+                              data-mobile-accordion-toggle
+                            >
+                              <svg class="mobile-nav-icon" aria-hidden="true" width="12" height="8" viewBox="0 0 12 8">
+                                <path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="2" fill="none" />
+                              </svg>
+                            </button>
+                          </div>
+                          <ul class="mobile-nested" aria-hidden="true">
+                            {subItem.submenu.map((childItem) => (
+                              <li>
+                                <a href={childItem.href} class="mobile-nested-item">
+                                  {childItem.label}
+                                </a>
+                              </li>
+                            ))}
+                          </ul>
+                        </>
+                      ) : (
+                        <a href={subItem.href} class="mobile-submenu-item">
+                          {subItem.label}
+                        </a>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <a href={item.href} class="mobile-nav-link">
+                {item.label}
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<style>
+  .site-header {
+    background-color: var(--color-white);
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky);
+    border-bottom: 1px solid var(--color-gray-200);
+  }
+
+  .site-header .container {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: var(--spacing-8);
+    padding: var(--spacing-4) var(--spacing-6);
+    max-width: var(--container-max);
+    margin: 0 auto;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    transition: var(--transition-base);
+  }
+
+  .logo:hover {
+    opacity: 0.8;
+  }
+
+  .main-nav {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    .main-nav {
+      display: block;
+    }
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-item {
+    position: relative;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-1);
+    padding: var(--spacing-3) var(--spacing-4);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-gray-700);
+    text-decoration: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition-base);
+    white-space: nowrap;
+  }
+
+  .nav-link:hover {
+    color: var(--color-primary);
+  }
+
+  .nav-icon {
+    transition: transform var(--transition-base);
+  }
+
+  .nav-item.has-dropdown .nav-link[aria-expanded="true"] .nav-icon {
+    transform: rotate(180deg);
+  }
+
+  .dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 250px;
+    background-color: var(--color-white);
+    box-shadow: var(--shadow-lg);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-2);
+    list-style: none;
+    margin: var(--spacing-2) 0 0 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: var(--transition-base);
+    z-index: var(--z-dropdown);
+  }
+
+  .nav-item.has-dropdown:hover .dropdown-menu,
+  .nav-item.has-dropdown .nav-link[aria-expanded="true"] + .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .dropdown-item {
+    display: block;
+    padding: var(--spacing-3) var(--spacing-4);
+    font-size: var(--font-size-base);
+    color: var(--color-gray-700);
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    transition: var(--transition-base);
+  }
+
+  .dropdown-item:hover {
+    background-color: var(--color-gray-50);
+    color: var(--color-primary);
+  }
+
+  /* Megamenu Styles */
+  .megamenu {
+    position: fixed;
+    top: calc(var(--spacing-4) * 2 + 40px + 1px);
+    left: 0;
+    width: 100vw;
+    background-color: var(--color-white);
+    box-shadow: var(--shadow-lg);
+    border-top: 1px solid var(--color-gray-200);
+    padding: var(--spacing-8) 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: var(--transition-base);
+    z-index: var(--z-dropdown);
+  }
+
+  .nav-item.has-megamenu:hover .megamenu,
+  .nav-item.has-megamenu .nav-link[aria-expanded="true"] + .megamenu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .megamenu-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-6);
+  }
+
+  .megamenu-grid {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    gap: var(--spacing-8);
+    justify-content: space-between;
+  }
+
+  .megamenu-column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+  }
+
+  .megamenu-heading {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-gray-900);
+    text-decoration: none;
+    padding-bottom: var(--spacing-3);
+    margin-bottom: var(--spacing-2);
+    transition: var(--transition-base);
+  }
+
+  .megamenu-heading:hover {
+    color: var(--color-primary);
+  }
+
+  .megamenu-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  .megamenu-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-1);
+  }
+
+  .megamenu-item {
+    display: block;
+    padding: var(--spacing-2) var(--spacing-3);
+    font-size: var(--font-size-sm);
+    color: var(--color-gray-700);
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    transition: var(--transition-base);
+  }
+
+  .megamenu-item:hover {
+    background-color: var(--color-gray-50);
+    color: var(--color-primary);
+    padding-left: var(--spacing-4);
+  }
+
+  .mobile-menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    margin-left: auto;
+  }
+
+  @media (min-width: 1024px) {
+    .mobile-menu-toggle {
+      display: none;
+    }
+  }
+
+  .hamburger-icon {
+    position: relative;
+    width: 24px;
+    height: 2px;
+    background-color: var(--color-gray-700);
+    transition: var(--transition-base);
+  }
+
+  .hamburger-icon::before,
+  .hamburger-icon::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 24px;
+    height: 2px;
+    background-color: var(--color-gray-700);
+    transition: var(--transition-base);
+  }
+
+  .hamburger-icon::before {
+    top: -7px;
+  }
+
+  .hamburger-icon::after {
+    bottom: -7px;
+  }
+
+  .mobile-menu-toggle[aria-expanded="true"] .hamburger-icon {
+    background-color: transparent;
+  }
+
+  .mobile-menu-toggle[aria-expanded="true"] .hamburger-icon::before {
+    transform: rotate(45deg);
+    top: 0;
+  }
+
+  .mobile-menu-toggle[aria-expanded="true"] .hamburger-icon::after {
+    transform: rotate(-45deg);
+    bottom: 0;
+  }
+
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-modal);
+    display: none;
+  }
+
+  .mobile-menu[aria-hidden="false"] {
+    display: block;
+  }
+
+  .mobile-menu-backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    transition: opacity var(--transition-base);
+  }
+
+  .mobile-menu-panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: 375px;
+    background-color: var(--color-white);
+    padding: var(--spacing-6);
+    overflow-y: auto;
+    box-shadow: var(--shadow-2xl);
+    transform: translateX(100%);
+    transition: transform var(--transition-slow);
+  }
+
+  .mobile-menu[aria-hidden="false"] .mobile-menu-panel {
+    transform: translateX(0);
+  }
+
+  .mobile-menu-close {
+    position: absolute;
+    top: var(--spacing-4);
+    right: var(--spacing-4);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--color-gray-700);
+  }
+
+  .mobile-nav {
+    margin-top: var(--spacing-16);
+  }
+
+  .mobile-nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .mobile-nav-item {
+    border-bottom: 1px solid var(--color-gray-200);
+  }
+
+  .mobile-nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: var(--spacing-4);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-gray-700);
+    text-decoration: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    transition: var(--transition-base);
+  }
+
+  .mobile-nav-link:hover {
+    color: var(--color-primary);
+    background-color: var(--color-gray-50);
+  }
+
+  .mobile-nav-icon {
+    transition: transform var(--transition-base);
+  }
+
+  .mobile-nav-link[aria-expanded="true"] .mobile-nav-icon {
+    transform: rotate(180deg);
+  }
+
+  .mobile-submenu,
+  .mobile-nested {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height var(--transition-slow);
+  }
+
+  .mobile-submenu[aria-hidden="false"] {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .mobile-nested[aria-hidden="false"] {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .mobile-submenu-parent {
+    display: flex;
+    align-items: center;
+  }
+
+  .mobile-submenu-parent .mobile-submenu-item {
+    flex: 1;
+  }
+
+  .mobile-nested-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    padding: 0;
+    background: none;
+    border: none;
+    color: var(--color-gray-600);
+    cursor: pointer;
+  }
+
+  .mobile-nested-toggle:hover,
+  .mobile-nested-toggle:focus-visible {
+    color: var(--color-primary);
+    background-color: var(--color-gray-50);
+  }
+
+  .mobile-nested-toggle[aria-expanded="true"] .mobile-nav-icon {
+    transform: rotate(180deg);
+  }
+
+  .mobile-submenu-item {
+    display: block;
+    padding: var(--spacing-3) var(--spacing-4) var(--spacing-3) var(--spacing-8);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-gray-800);
+    text-decoration: none;
+    transition: var(--transition-base);
+  }
+
+  .mobile-submenu-item:hover {
+    color: var(--color-primary);
+    background-color: var(--color-gray-50);
+  }
+
+  .mobile-nested-item {
+    display: block;
+    padding: var(--spacing-2) var(--spacing-4) var(--spacing-2) var(--spacing-12);
+    font-size: var(--font-size-sm);
+    color: var(--color-gray-600);
+    text-decoration: none;
+    transition: var(--transition-base);
+  }
+
+  .mobile-nested-item:hover {
+    color: var(--color-primary);
+    background-color: var(--color-gray-50);
+  }
+</style>
+
+<script>
+  const mobileMenuToggle = document.querySelector('[data-mobile-menu-toggle]');
+  const mobileMenu = document.querySelector('[data-mobile-menu]');
+  const mobileMenuClose = document.querySelector('[data-mobile-menu-close]');
+  const mobileMenuBackdrop = document.querySelector('[data-mobile-menu-backdrop]');
+
+  function openMobileMenu() {
+    mobileMenu?.setAttribute('aria-hidden', 'false');
+    mobileMenuToggle?.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeMobileMenu() {
+    mobileMenu?.setAttribute('aria-hidden', 'true');
+    mobileMenuToggle?.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+
+  mobileMenuToggle?.addEventListener('click', openMobileMenu);
+  mobileMenuClose?.addEventListener('click', closeMobileMenu);
+  mobileMenuBackdrop?.addEventListener('click', closeMobileMenu);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mobileMenu?.getAttribute('aria-hidden') === 'false') {
+      closeMobileMenu();
+    }
+  });
+
+  const mobileAccordionToggles = document.querySelectorAll('[data-mobile-accordion-toggle]');
+  
+  mobileAccordionToggles.forEach((toggle) => {
+    toggle.addEventListener('click', () => {
+      const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', (!isExpanded).toString());
+      const panel =
+        toggle.nextElementSibling ||
+        toggle.closest('li')?.querySelector(':scope > ul');
+      panel?.setAttribute('aria-hidden', isExpanded.toString());
+    });
+  });
+
+  const dropdownToggles = document.querySelectorAll('[data-dropdown-toggle]');
+  
+  dropdownToggles.forEach((toggle) => {
+    toggle.addEventListener('click', () => {
+      const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', (!isExpanded).toString());
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!toggle.parentElement?.contains(e.target as Node)) {
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  });
+</script>

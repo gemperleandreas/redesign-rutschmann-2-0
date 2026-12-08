@@ -1,0 +1,153 @@
+---
+interface IconCard {
+  icon: string;
+  iconAlt: string;
+  title: string;
+  backgroundColor: string;
+  href?: string;
+}
+
+interface Props {
+  title?: string;
+  cards: IconCard[];
+  backgroundColor?: string;
+}
+
+const { title, cards, backgroundColor = 'var(--color-white)' } = Astro.props;
+---
+
+<section class="icon-card-grid-section" style={`background-color: ${backgroundColor};`}>
+  <div class="container">
+    {title && <h2>{title}</h2>}
+    <div class="icon-card-grid">
+      {cards.map((card) => {
+        const CardElement = card.href ? 'a' : 'article';
+        return (
+          <CardElement 
+            class="icon-card" 
+            style={`background: ${card.backgroundColor};`}
+            {...(card.href ? { href: card.href } : {})}
+          >
+            <div class="icon-card__icon">
+              <img src={card.icon} alt={card.iconAlt} />
+            </div>
+            <div class="icon-card__title-overlay">
+              <h3>{card.title}</h3>
+            </div>
+          </CardElement>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<style>
+  .icon-card-grid-section {
+    padding: var(--spacing-20) 0;
+  }
+
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-6);
+    width: 100%;
+  }
+
+  .icon-card-grid-section h2 {
+    font-size: var(--font-size-4xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-gray-900);
+    margin-bottom: var(--spacing-12);
+    text-align: left;
+  }
+
+  .icon-card-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-6);
+  }
+
+  .icon-card {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-8);
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: var(--shadow-sm);
+  }
+
+  a.icon-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .icon-card__icon {
+    width: 60%;
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .icon-card__icon img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .icon-card__title-overlay {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 75%;
+    background-color: #ffffff;
+    padding: var(--spacing-4) var(--spacing-5);
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    clip-path: polygon(8% 0, 100% 0, 100% 100%, 0% 100%);
+  }
+
+  .icon-card__title-overlay h3 {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    color: #1a1a1a;
+    margin: 0;
+    line-height: 1.3;
+    text-align: right;
+  }
+
+  @media (max-width: 1024px) {
+    .icon-card-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--spacing-4);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .container {
+      padding: 0 var(--spacing-4);
+    }
+
+    .icon-card-grid-section {
+      padding: var(--spacing-12) 0;
+    }
+
+    .icon-card-grid-section h2 {
+      font-size: var(--font-size-2xl);
+    }
+
+    .icon-card-grid {
+      grid-template-columns: 1fr;
+      gap: var(--spacing-4);
+    }
+
+    .icon-card__title-overlay {
+      width: 100%;
+      clip-path: none;
+    }
+  }
+</style>

@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Ebene_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 167 175">
+  <!-- Generator: Adobe Illustrator 30.5.1, SVG Export Plug-In . SVG Version: 2.1.4 Build 3)  -->
+  <defs>
+    <style>
+      .st0, .st1, .st2, .st3, .st4 {
+        fill: none;
+      }
+
+      .st1 {
+        stroke-width: 0px;
+      }
+
+      .st1, .st4 {
+        stroke: #78be20;
+        stroke-miterlimit: 10;
+      }
+
+      .st2 {
+        stroke: #666;
+        stroke-width: .3px;
+      }
+
+      .st3 {
+        stroke-width: 1.5px;
+      }
+
+      .st3, .st5 {
+        stroke: #000;
+      }
+
+      .st6 {
+        clip-path: url(#clippath-1);
+      }
+
+      .st7 {
+        clip-path: url(#clippath-3);
+      }
+
+      .st8 {
+        clip-path: url(#clippath-4);
+      }
+
+      .st9 {
+        clip-path: url(#clippath-2);
+      }
+
+      .st10 {
+        clip-path: url(#clippath-7);
+      }
+
+      .st11 {
+        clip-path: url(#clippath-6);
+      }
+
+      .st12 {
+        clip-path: url(#clippath-8);
+      }
+
+      .st13 {
+        clip-path: url(#clippath-5);
+      }
+
+      .st5 {
+        stroke-width: 3px;
+      }
+
+      .st5, .st14 {
+        fill: #fff;
+      }
+
+      .st14 {
+        fill-opacity: 0;
+      }
+
+      .st15 {
+        display: none;
+        fill: url(#grid4);
+        isolation: isolate;
+        opacity: .4;
+      }
+
+      .st4 {
+        stroke-width: .2px;
+      }
+
+      .st16 {
+        fill: url(#grid2_4);
+      }
+
+      .st17 {
+        clip-path: url(#clippath);
+      }
+    </style>
+    <clipPath id="clippath">
+      <rect class="st4" x="5" y="5" width="5" height="5"/>
+    </clipPath>
+    <clipPath id="clippath-1">
+      <rect class="st4" y="5" width="5" height="5"/>
+    </clipPath>
+    <clipPath id="clippath-2">
+      <rect class="st4" x="-5" y="5" width="5" height="5"/>
+    </clipPath>
+    <clipPath id="clippath-3">
+      <rect class="st4" x="5" width="5" height="5"/>
+    </clipPath>
+    <clipPath id="clippath-4">
+      <rect class="st4" width="5" height="5"/>
+    </clipPath>
+    <clipPath id="clippath-5">
+      <rect class="st4" x="-5" width="5" height="5"/>
+    </clipPath>
+    <clipPath id="clippath-6">
+      <rect class="st4" x="5" y="-5" width="5" height="5"/>
+    </clipPath>
+    <clipPath id="clippath-7">
+      <rect class="st4" y="-5" width="5" height="5"/>
+    </clipPath>
+    <clipPath id="clippath-8">
+      <rect class="st4" x="-5" y="-5" width="5" height="5"/>
+    </clipPath>
+    <pattern id="grid2_4" data-name="grid2 4" x="0" y="0" width="5" height="5" patternTransform="translate(33.2 157.9)" patternUnits="userSpaceOnUse" viewBox="0 0 5 5">
+      <g>
+        <rect class="st0" width="5" height="5"/>
+        <g>
+          <g class="st17">
+            <rect class="st1" x="5" y="5" width="5" height="5"/>
+            <g>
+              <rect class="st1" x="5" y="5" width="5" height="5"/>
+              <g>
+                <rect class="st1" x="5" y="5" width="5" height="5"/>
+                <path class="st1" d="M10,5h-5v5"/>
+              </g>
+            </g>
+          </g>
+          <rect class="st4" x="5" y="5" width="5" height="5"/>
+        </g>
+        <g>
+          <g class="st6">
+            <rect class="st1" y="5" width="5" height="5"/>
+            <g>
+              <rect class="st1" y="5" width="5" height="5"/>
+              <g>
+                <rect class="st1" y="5" width="5" height="5"/>
+                <path class="st1" d="M5,5H0v5"/>
+              </g>
+            </g>
+          </g>
+          <rect class="st4" y="5" width="5" height="5"/>
+        </g>
+        <g>
+          <g class="st9">
+            <rect class="st1" x="-5" y="5" width="5" height="5"/>
+            <g>
+              <rect class="st1" x="-5" y="5" width="5" height="5"/>
+              <rect class="st1" x="-5" y="5" width="5" height="5"/>
+            </g>
+          </g>
+          <rect class="st4" x="-5" y="5" width="5" height="5"/>
+        </g>
+        <g>
+          <g class="st7">
+            <rect class="st1" x="5" width="5" height="5"/>
+            <g>
+              <rect class="st1" x="5" width="5" height="5"/>
+              <g>
+                <rect class="st1" x="5" width="5" height="5"/>
+                <path class="st1" d="M10,0h-5v5"/>
+              </g>
+            </g>
+          </g>
+          <rect class="st4" x="5" width="5" height="5"/>
+        </g>
+        <g>
+          <g class="st8">
+            <rect class="st1" width="5" height="5"/>
+            <g>
+              <rect class="st1" width="5" height="5"/>
+              <g>
+                <rect class="st1" width="5" height="5"/>
+                <path class="st1" d="M5,0H0v5"/>
+              </g>
+            </g>
+          </g>
+          <rect class="st4" width="5" height="5"/>
+        </g>
+        <g>
+          <g class="st13">
+            <rect class="st1" x="-5" width="5" height="5"/>
+            <g>
+              <rect class="st1" x="-5" width="5" height="5"/>
+              <rect class="st1" x="-5" width="5" height="5"/>
+            </g>
+          </g>
+          <rect class="st4" x="-5" width="5" height="5"/>
+        </g>
+        <g>
+          <g class="st11">
+            <rect class="st1" x="5" y="-5" width="5" height="5"/>
+            <g>
+              <rect class="st1" x="5" y="-5" width="5" height="5"/>
+              <rect class="st1" x="5" y="-5" width="5" height="5"/>
+            </g>
+          </g>
+          <rect class="st4" x="5" y="-5" width="5" height="5"/>
+        </g>
+        <g>
+          <g class="st10">
+            <rect class="st1" y="-5" width="5" height="5"/>
+            <g>
+              <rect class="st1" y="-5" width="5" height="5"/>
+              <rect class="st1" y="-5" width="5" height="5"/>
+            </g>
+          </g>
+          <rect class="st4" y="-5" width="5" height="5"/>
+        </g>
+        <g>
+          <g class="st12">
+            <rect class="st1" x="-5" y="-5" width="5" height="5"/>
+            <g>
+              <rect class="st1" x="-5" y="-5" width="5" height="5"/>
+              <rect class="st1" x="-5" y="-5" width="5" height="5"/>
+            </g>
+          </g>
+          <rect class="st4" x="-5" y="-5" width="5" height="5"/>
+        </g>
+      </g>
+    </pattern>
+    <pattern id="grid4" x="0" y="0" width="4" height="4" patternTransform="translate(4459.7103 20868.0479) scale(1.2746)" patternUnits="userSpaceOnUse" viewBox="0 0 4 4">
+      <g>
+        <rect class="st0" width="4" height="4"/>
+        <g>
+          <rect class="st0" width="4" height="4"/>
+          <path class="st2" d="M4,0H0v4"/>
+        </g>
+      </g>
+    </pattern>
+  </defs>
+  <path class="st5" d="M20.8,64.6h125.5l13.7,45.7H7l13.8-45.7Z"/>
+  <path class="st16" d="M25.9,72.2h115.3l8.6,30.4H17.2s8.7-30.4,8.7-30.4Z"/>
+  <path class="st3" d="M25.9,72.2h115.3l8.6,30.4H17.2l8.6-30.4h.1Z"/>
+  <path class="st15" d="M25.9,72.2h115.3l8.6,30.4H17.2l8.6-30.4h.1Z"/>
+  <rect id="Rechteck_1247" class="st14" width="167" height="175"/>
+</svg>

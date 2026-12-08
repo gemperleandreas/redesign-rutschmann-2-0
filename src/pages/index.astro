@@ -1,0 +1,645 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import HomeHero from '@components/HomeHero.astro';
+import ContentSection from '@components/ContentSection.astro';
+import IconCardGrid from '@components/IconCardGrid.astro';
+import { mainCategoryCards } from '@data/iconCards';
+import type { SEOData, StructuredData } from '@lib/types';
+
+const seoData: SEOData = {
+  title: 'Rutschmann Redesign Demo – Prototype',
+  description: 'Prototype/Demo: Astro-Gerüst für das Rutschmann.swiss Redesign (basierend auf Neher-Struktur).',
+  keywords: 'Neher, Insektenschutz Schweiz, Fliegengitter nach Mass, Fliegengitter Fenster, Fliegengitter Türen, Lichtschachtabdeckung, TRANSPATEC',
+  canonical: 'https://gemperleandreas.github.io/redesign-rutschmann-2-0/',
+  openGraph: {
+    type: 'website',
+    title: 'Rutschmann Redesign Demo',
+    description: 'Die Nr. 1 im Insektenschutz: massgefertigte Fliegengitter für Fenster, Türen und Lichtschächte. Fast unsichtbares TRANSPATEC®-Gewebe.',
+    image: '/img/og-image.jpg',
+    imageAlt: 'Neher Insektenschutz Schweiz'
+  }
+};
+
+const structuredData: StructuredData[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Neher Insektenschutz Schweiz',
+    url: 'https://neher-schweiz.ch/',
+    inLanguage: 'de-CH',
+    publisher: { '@type': 'Organization', name: 'Neher Insektenschutz Schweiz' }
+  }
+];
+
+const products = [
+  {
+    title: 'Insektenschutz für Fenster.',
+    subtitle: 'Jede Einbausituation ist anders.',
+    description: 'Deshalb wählen wir aus über 250 Varianten die passende für Sie aus. Egal ob als Spannrahmen, Dreh- und Pendelfenster oder Rollo – Sie erhalten das für Sie passende Produkt.',
+    image: '/img/fliegengitter_fenster_01.webp',
+    imageAlt: 'Frau sitzt entspannt am Fenster mit Kaffeetasse',
+    href: '/produkte/fenster/',
+    ctaText: 'Zu den Lösungen für Fenster'
+  },
+  {
+    title: 'Insektenschutz für Dachfenster.',
+    subtitle: 'Die beste Lösung: das Rollo',
+    description: 'Mal offen, mal geschlossen, genauso wie Ihr Fenster. Die Speziallösung für Pollen-Allergiker: der Schieberahmen.',
+    image: '/img/fliegengitter_dachfenster_01.webp',
+    imageAlt: 'Familie am Dachfenster in hellem Raum',
+    href: '/produkte/fenster/dachfenster-rollo/',
+    ctaText: 'Zu den Lösungen für Dachfenster'
+  },
+  {
+    title: 'Insektenschutz für Türen.',
+    subtitle: 'Die Königsdisziplin im Insektenschutz.',
+    description: 'Türen mit minimalem Platzbedarf, die jahrelang zuverlässig funktionieren – selbst bei hoher Beanspruchung. Sie wählen bei uns zwischen Drehrahmen, Pendeltüren, Schiebeanlagen, Plissees oder Elektrorollos aus.',
+    image: '/img/fliegengitter_tueren.webp',
+    imageAlt: 'Moderne Terrassentür mit Blick in den Garten',
+    href: '/produkte/tueren/',
+    ctaText: 'Zu den Lösungen für Türen'
+  },
+  {
+    title: 'Schutz für Lichtschächte.',
+    subtitle: 'Nie mehr Kellerschacht reinigen.',
+    description: 'Lichtschachtabdeckungen schützen vor Laub, Spinnen, Wanzen und Mäusen. Als regensichere Variante auch vor Niederschlagswasser.',
+    image: '/img/fliegengitter_lichtschaechte.webp',
+    imageAlt: 'Moderne Terrasse mit Kellerabgang',
+    href: '/produkte/lichtschacht/',
+    ctaText: 'Zu den Lösungen für Kellerschächte'
+  }
+];
+
+const transpatecFeatures = [
+  'Brillante Durchsicht',
+  '140 % mehr Luftdurchlass',
+  'Witterungsbeständig, langlebig und reissfest',
+  'Umweltfreundlich und sauber'
+];
+
+const whyNeherItems = [
+  {
+    title: 'Massgeschneiderte Insektenschutzlösungen',
+    description: 'Weil wir keine Standardprodukte, sondern massgeschneiderte Insektenschutzlösungen für Fenster und Türen bieten – perfekt angepasst an Ihre individuellen Bedürfnisse und jede Einbausituation.'
+  },
+  {
+    title: 'Innovationskraft durch Investitionen',
+    description: 'Wir unternehmen alles, um ständig einen Schritt voraus zu sein. Über 30 Patente und Gebrauchsmuster zeigen unsere Innovationskraft. Durch kontinuierliche Investitionen in die Qualität der Materialien, die Fertigungstechnologie, Software-Produkte, Logistik-Lösungen und den Know-how-Transfer stellen wir sicher, dass wir auch in Zukunft erfolgreich am Markt agieren können.'
+  },
+  {
+    title: 'Qualität, Langlebigkeit und einfache Handhabung',
+    description: 'Millionen zufriedener Kunden schätzen seit Jahrzehnten die herausragende Qualität, Langlebigkeit und einfache Handhabung unserer Produkte. Zudem können Sie sich auf professionelle Beratung, fachgerechte Montage und persönliche Betreuung durch unsere qualifizierten Fachhändler verlassen.'
+  },
+  {
+    title: 'Sie haben die freie Wahl',
+    description: 'Und wir haben die passende Lösung.',
+    cta: {
+      text: 'Lernen Sie unsere Produkte kennen',
+      href: '/produkte/fenster/'
+    }
+  }
+];
+
+
+---
+
+<BaseLayout seoData={seoData} structuredData={structuredData}>
+  <HomeHero />
+
+  <main>
+    <!-- Intro Text -->
+    <section class="intro-section">
+      <div class="container">
+        <div class="intro-content">
+          <p class="intro-lead">Wie angenehm, wenn Licht und Luft durch geöffnete Fenster und Türen in unser Zuhause strömen. Und ungebetene Gäste wie Mücken, Wespen, Fliegen oder Spinnen draussen bleiben. Mit den Neher-Insektenschutz-Lösungen verbessern Sie Ihre Lebensqualität und machen Schluss mit der lästigen Insektenjagd.</p>
+          <p>Wertvolle Helfer im Alltag sind hier die Produkte von Neher. Mit unserem breitgefächerten Sortiment an Insektenschutz erfüllen wir hohe Ansprüche.</p>
+          <p class="intro-tagline">So schön kann das Leben mit Neher Insektenschutz sein.</p>
+        </div>
+
+        <div class="intro-video">
+          <video
+            class="intro-video__media"
+            src="/video/neher_trailer.mp4"
+            poster="/img/neher_trailer_video_img.webp"
+            playsinline
+            preload="none"
+            aria-label="Neher Insektenschutz Trailer"
+          ></video>
+        </div>
+      </div>
+    </section>
+
+    <!-- Produktbereiche -->
+    <section class="products-section">
+      <div class="container">
+        <div class="products-grid">
+          {products.map((product) => (
+            <article class="product-card">
+              <div class="product-card-image">
+                <img src={product.image} alt={product.imageAlt} loading="lazy" />
+                <div class="product-card-title-overlay">
+                  <h2 class="product-card-title">{product.title}</h2>
+                </div>
+              </div>
+              <div class="product-card-content">
+                <h3 class="product-card-subtitle">{product.subtitle}</h3>
+                <p class="product-card-description">{product.description}</p>
+                <a href={product.href} class="btn btn--product-outline">{product.ctaText}</a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Transpatec Innovation -->
+    <ContentSection 
+      title="Transpatec."
+      subtitle="Der fast unsichtbare Insektenschutz."
+      content="In jahrelanger Forschungsarbeit hat Neher ein vielfach ausgezeichnetes Insektenschutzgewebe entwickelt – Transpatec. Es hat gegenüber konventionellen Geweben entscheidende Vorteile:"
+      features={transpatecFeatures}
+      imageUrl="/img/transpatec_gewebe_01.webp"
+      imageAlt="Detailaufnahme eines Insektenschutz-Spannrahmens mit Transpatec-Gewebe"
+      ctaText="Jetzt Transpatec kennenlernen"
+      ctaHref="/produkte/gewebe/transpatec/"
+      backgroundColor="linear-gradient(135deg, var(--color-gray-50) 0%, var(--color-white) 100%)"
+    />
+
+    <!-- Warum Neher -->
+    <section class="why-neher-section">
+      <div class="container">
+        <h2>Warum Neher die Nummer 1 im Insektenschutz ist?</h2>
+        <p class="section-intro">Ganz einfach:</p>
+        <div class="why-grid">
+          {whyNeherItems.map((item) => (
+            <article class="why-item">
+              <div class="why-arrow">
+                <img src="/img/icons/arrow-forward.svg" alt="" />
+              </div>
+              <div class="why-content">
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+                {item.cta && (
+                  <a href={item.cta.href} class="btn btn--primary">{item.cta.text}</a>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-content">
+          <div class="cta-text">
+            <h2>Sie haben die freie Wahl.</h2>
+            <p class="cta-lead">Und wir die passende Lösung.</p>
+            <p>Möchten Sie in Ihrem Haus ein wirksames Konzept für den Insektenschutz verwirklichen, das mit fairem Preis-Leistungs-Verhältnis überzeugt und den Komfort ganz nach Ihren Bedürfnissen steigert? Wenden Sie sich bei Fragen einfach an das Expertenteam von Neher, das über den Fachhandel auch in Ihrer Nähe verfügbar ist!</p>
+            <a href="/kontakt/" class="btn btn--primary">Jetzt kontaktieren</a>
+          </div>
+          <div class="cta-image">
+            <img src="/img/beratung_01.webp" alt="Beratung zu Insektenschutz durch Fachhändler" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Einfach besser leben -->
+    <IconCardGrid 
+      title="Für jeden Bereich Ihres Zuhauses."
+      cards={mainCategoryCards}
+    />
+
+  </main>
+</BaseLayout>
+
+<style>
+  main {
+    min-height: 60vh;
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100vw;
+  }
+
+  section {
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-6);
+    width: 100%;
+  }
+
+  @media (max-width: 768px) {
+    .container {
+      padding: 0 var(--spacing-4);
+    }
+
+    .product-card-title-overlay {
+      width: 100%;
+      clip-path: none;
+    }
+  }
+
+  /* Intro Section */
+  .intro-section {
+    padding: var(--spacing-16) 0;
+    background-color: var(--color-white);
+  }
+
+  .intro-content {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .intro-lead {
+    font-size: var(--font-size-xl);
+    color: var(--color-gray-800);
+    line-height: var(--line-height-relaxed);
+    margin-bottom: var(--spacing-4);
+  }
+
+  .intro-content p {
+    font-size: var(--font-size-lg);
+    color: var(--color-gray-600);
+    line-height: var(--line-height-relaxed);
+    margin-bottom: var(--spacing-4);
+  }
+
+  .intro-content .intro-tagline {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-primary);
+    margin-bottom: 0;
+  }
+
+  .intro-video {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--spacing-10);
+  }
+
+  .intro-video__media {
+    width: 60%;
+    max-width: 816px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+    background-color: #000;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    cursor: pointer;
+    transition: var(--transition-base);
+  }
+
+  .intro-video__media:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-xl);
+  }
+
+  .intro-video__media[controls] {
+    object-fit: contain;
+  }
+
+  /* Products Section */
+  .products-section {
+    padding: var(--spacing-16) 0;
+    background-color: #f8f8f8;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-8);
+  }
+
+  .product-card {
+    background-color: var(--color-white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition-base);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-xl);
+  }
+
+  .product-card-image {
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .product-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .product-card-title-overlay {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 75%;
+    background-color: #ffffff;
+    padding: var(--spacing-4) var(--spacing-6);
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    clip-path: polygon(8% 0, 100% 0, 100% 100%, 0% 100%);
+  }
+
+  .product-card-content {
+    padding: var(--spacing-6) var(--spacing-6) var(--spacing-8);
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Box 1 - Links oben */
+  .product-card:nth-child(1) .product-card-content {
+    background: linear-gradient(135deg, #e8f5dd 0%, #d4edcd 100%);
+  }
+
+  /* Box 2 - Rechts oben */
+  .product-card:nth-child(2) .product-card-content {
+    background: linear-gradient(135deg, #d4ede8 0%, #c0e4dd 100%);
+  }
+
+  /* Box 3 - Links unten */
+  .product-card:nth-child(3) .product-card-content {
+    background: linear-gradient(135deg, #e8f0f5 0%, #d4e4ed 100%);
+  }
+
+  /* Box 4 - Rechts unten */
+  .product-card:nth-child(4) .product-card-content {
+    background: linear-gradient(135deg, #d4dde8 0%, #c0cedd 100%);
+  }
+
+  .product-card-title {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+    color: #1a1a1a;
+    margin: 0;
+    line-height: 1.3;
+    text-align: right;
+  }
+
+  .product-card-subtitle {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+    color: #1a1a1a;
+    margin-bottom: var(--spacing-4);
+    line-height: 1.3;
+  }
+
+  .product-card-description {
+    font-size: var(--font-size-sm);
+    color: #2a2a2a;
+    line-height: var(--line-height-relaxed);
+    margin-bottom: var(--spacing-6);
+    flex-grow: 1;
+  }
+
+  /* Why Neher Section */
+  .why-neher-section {
+    padding: var(--spacing-20) 0;
+    background-color: #f8f8f8;
+  }
+
+  .why-neher-section h2 {
+    text-align: left;
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-gray-900);
+    margin-bottom: var(--spacing-3);
+  }
+
+  .section-intro {
+    text-align: left;
+    font-size: var(--font-size-xl);
+    color: var(--color-gray-600);
+    margin-bottom: var(--spacing-12);
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-12) var(--spacing-16);
+  }
+
+  .why-item {
+    display: flex;
+    gap: var(--spacing-4);
+    align-items: flex-start;
+  }
+
+  .why-arrow {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .why-arrow img {
+    width: 24px;
+    height: 24px;
+  }
+
+  .why-content {
+    flex: 1;
+  }
+
+  .why-content h3 {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-gray-900);
+    margin-bottom: var(--spacing-3);
+  }
+
+  .why-content p {
+    font-size: var(--font-size-base);
+    color: var(--color-gray-700);
+    line-height: var(--line-height-relaxed);
+    margin-bottom: var(--spacing-4);
+  }
+
+  .why-content .btn {
+    margin-top: var(--spacing-2);
+  }
+
+  /* Einfach besser leben Section */
+  /* CTA Section */
+  .cta-section {
+    padding: var(--spacing-20) 0;
+    background-color: var(--color-white);
+  }
+
+  .cta-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-12);
+    align-items: center;
+  }
+
+  .cta-text h2 {
+    font-size: var(--font-size-4xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-gray-900);
+    margin-bottom: var(--spacing-4);
+  }
+
+  .cta-lead {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-4);
+  }
+
+  .cta-text p {
+    font-size: var(--font-size-lg);
+    color: var(--color-gray-600);
+    line-height: var(--line-height-relaxed);
+    margin-bottom: var(--spacing-6);
+  }
+
+  .cta-image img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* Button Styles */
+  .btn {
+    display: inline-block;
+    padding: var(--spacing-3) var(--spacing-6);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    transition: var(--transition-base);
+    cursor: pointer;
+    border: 1px solid transparent;
+  }
+
+  .btn--primary {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    border-color: var(--color-primary);
+  }
+
+  .btn--primary:hover {
+    background-color: var(--color-primary-dark);
+    border-color: var(--color-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .btn--product-outline {
+    background-color: transparent;
+    color: #1a1a1a;
+    border-color: #1a1a1a;
+    align-self: flex-start;
+  }
+
+  .btn--product-outline:hover {
+    background-color: #1a1a1a;
+    color: #ffffff;
+    transform: translateY(-2px);
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .products-grid {
+      grid-template-columns: 1fr;
+      gap: var(--spacing-6);
+    }
+
+    .cta-content {
+      grid-template-columns: 1fr;
+      gap: var(--spacing-8);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .intro-section,
+    .products-section,
+    .why-neher-section,
+    .cta-section {
+      padding: var(--spacing-12) 0;
+    }
+
+    .products-grid {
+      gap: var(--spacing-4);
+    }
+
+    .product-card-image {
+      height: 300px;
+    }
+
+    .product-card-content {
+      padding: var(--spacing-4);
+    }
+
+    .product-card-title {
+      font-size: var(--font-size-base);
+    }
+
+    .product-card-subtitle {
+      font-size: var(--font-size-base);
+    }
+
+    .cta-text h2,
+    .why-neher-section h2 {
+      font-size: var(--font-size-2xl);
+    }
+
+    .cta-lead {
+      font-size: var(--font-size-lg);
+    }
+
+    .why-grid {
+      grid-template-columns: 1fr;
+      gap: var(--spacing-6);
+    }
+
+    .cta-content {
+      gap: var(--spacing-6);
+    }
+
+    .intro-video__media {
+      width: 100%;
+      max-width: none;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const video = document.querySelector<HTMLVideoElement>('.intro-video__media');
+    if (!video) return;
+
+    video.addEventListener('click', () => {
+      if (video.hasAttribute('controls')) return;
+
+      video.setAttribute('controls', '');
+      video.play().catch(() => {
+        // Autoplay kann blockiert sein – Controls sind trotzdem sichtbar
+      });
+    }, { once: true });
+  });
+</script>

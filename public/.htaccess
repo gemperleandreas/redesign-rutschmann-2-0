@@ -1,0 +1,83 @@
+# --------------------------------------------------------------------------
+# Neher Schweiz – Apache/Plesk configuration
+# Wird beim Astro-Build unverändert von /public nach /dist übernommen.
+# --------------------------------------------------------------------------
+
+# Eigene 404-Seite (verhindert die Plesk-Standardseite)
+ErrorDocument 404 /404.html
+
+# Standard-Index für Verzeichnisaufrufe
+DirectoryIndex index.html
+
+# --------------------------------------------------------------------------
+# IP-Whitelist: nur freigegebene Adressen dürfen zugreifen (Apache 2.4)
+# --------------------------------------------------------------------------
+
+
+# --------------------------------------------------------------------------
+# URL-Normalisierung: trailing slash erzwingen (matcht canonical-URLs)
+# --------------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # HTTPS erzwingen (Plesk-Setup mit Let's-Encrypt vorausgesetzt)
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+  # www-Subdomain auf Root-Domain weiterleiten (canonical: neher-schweiz.ch ohne www.)
+  RewriteCond %{HTTP_HOST} ^www\.neher-schweiz\.ch$ [NC]
+  RewriteRule ^(.*)$ https://neher-schweiz.ch/$1 [R=301,L]
+
+  # Trailing slash anhängen, ausser bei Dateien mit Endung
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_URI} !(\.[a-zA-Z0-9]{2,5})$
+  RewriteCond %{REQUEST_URI} !/$
+  RewriteRule ^(.*)$ /$1/ [R=301,L]
+</IfModule>
+
+# --------------------------------------------------------------------------
+# Kompression
+# --------------------------------------------------------------------------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css
+  AddOutputFilterByType DEFLATE application/javascript application/json
+  AddOutputFilterByType DEFLATE image/svg+xml application/xml
+</IfModule>
+
+# --------------------------------------------------------------------------
+# Browser-Caching
+# --------------------------------------------------------------------------
+<IfModule mod_expires.c>
+  ExpiresActive On
+
+  ExpiresByType text/html                 "access plus 1 hour"
+  ExpiresByType text/css                  "access plus 1 month"
+  ExpiresByType application/javascript    "access plus 1 month"
+
+  ExpiresByType image/webp                "access plus 1 year"
+  ExpiresByType image/svg+xml             "access plus 1 year"
+  ExpiresByType image/png                 "access plus 1 year"
+  ExpiresByType image/jpeg                "access plus 1 year"
+  ExpiresByType image/x-icon              "access plus 1 year"
+
+  ExpiresByType video/mp4                 "access plus 1 year"
+  ExpiresByType font/woff2                "access plus 1 year"
+</IfModule>
+
+# --------------------------------------------------------------------------
+# Security-Header
+# --------------------------------------------------------------------------
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+  Header set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+</IfModule>
+
+# --------------------------------------------------------------------------
+# Zugriff auf sensible Dateien sperren
+# --------------------------------------------------------------------------
+<FilesMatch "^\.(htaccess|htpasswd|git|env)">
+  Require all denied
+</FilesMatch>
