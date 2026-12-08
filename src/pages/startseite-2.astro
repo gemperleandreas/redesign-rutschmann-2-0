@@ -336,10 +336,10 @@ const testimonials = [
 
 <style is:global>
   .page-startseite-2 {
-    --rs-accent: #ee2329;
-    --rs-text: #444444;
-    --rs-heading: #333333;
-    --rs-muted: #fafafa;
+    --rs-accent: var(--color-primary);
+    --rs-text: var(--color-gray-700);
+    --rs-heading: var(--color-gray-800);
+    --rs-muted: var(--color-bg-secondary, #fafafa);
     --rs-promo: #fff6aa;
     --rs-content: 1160px;
     --rs-hero-h: 800px;
@@ -352,14 +352,14 @@ const testimonials = [
   .page-startseite-2 h3,
   .page-startseite-2 h4 {
     color: var(--rs-heading);
-    font-family: 'Open Sans', 'Roboto', Helvetica, Arial, sans-serif;
+    font-family: var(--font-headings);
     font-weight: 700;
   }
 
   .page-startseite-2 p,
   .page-startseite-2 a,
   .page-startseite-2 li {
-    font-family: 'Open Sans', 'Roboto', Helvetica, Arial, sans-serif;
+    font-family: var(--font-primary);
   }
 </style>
 
@@ -688,26 +688,28 @@ const testimonials = [
 
   .rs-btn {
     display: inline-block;
-    background: #444;
-    color: #fff;
+    background: var(--btn-filled-bg, #444);
+    color: var(--btn-filled-color, #fff);
     text-decoration: none;
     font-size: 19px;
     line-height: 21px;
-    font-weight: 700;
+    font-weight: var(--btn-font-weight, 700);
     padding: 12px 22px;
-    border: 4px solid #444;
-    border-radius: 0;
-    transition: background 0.3s, color 0.3s;
+    border: var(--btn-border-width, 4px) solid var(--btn-filled-border, #444);
+    border-radius: var(--btn-radius, 0);
+    transition: background 0.3s, color 0.3s, border-color 0.3s;
   }
 
   .rs-btn:hover {
-    background: #fff;
-    color: #444;
+    background: var(--btn-filled-hover-bg, #fff);
+    color: var(--btn-filled-hover-color, #444);
+    border-color: var(--btn-filled-hover-border, #444);
   }
 
   .rs-btn--dark {
-    background: #222;
-    border-color: #222;
+    background: var(--color-gray-900, #222);
+    border-color: var(--color-gray-900, #222);
+    color: var(--color-white, #fff);
   }
 
   .rs-btn--block {
@@ -723,7 +725,7 @@ const testimonials = [
   }
 
   .rs-link:hover {
-    color: #f50010;
+    color: var(--link-hover-color, var(--color-primary-dark));
   }
 
   @media (max-width: 1024px) {

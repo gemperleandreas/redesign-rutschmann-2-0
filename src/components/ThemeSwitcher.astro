@@ -1,0 +1,149 @@
+---
+const themes = [
+  { id: 'neher', label: 'Neher' },
+  { id: 'rutschmann', label: 'Rutschmann' },
+  { id: 'internorm', label: 'Internorm' }
+] as const;
+---
+
+<div class="theme-switcher" role="group" aria-label="Design-Theme wählen">
+  <span class="theme-switcher__label">Theme</span>
+  <div class="theme-switcher__buttons">
+    {themes.map((theme) => (
+      <button
+        type="button"
+        class="theme-switcher__btn"
+        data-theme-set={theme.id}
+        aria-pressed="false"
+      >
+        {theme.label}
+      </button>
+    ))}
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = 'rs-design-theme';
+  const THEMES = ['neher', 'rutschmann', 'internorm'] as const;
+  type ThemeId = (typeof THEMES)[number];
+
+  function isTheme(value: string | null): value is ThemeId {
+    return value !== null && (THEMES as readonly string[]).includes(value);
+  }
+
+  function applyTheme(theme: ThemeId) {
+    document.documentElement.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem(STORAGE_KEY, theme);
+    } catch {
+      /* private mode / blocked storage */
+    }
+
+    document.querySelectorAll<HTMLButtonElement>('[data-theme-set]').forEach((btn) => {
+      const active = btn.dataset.themeSet === theme;
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      btn.classList.toggle('is-active', active);
+    });
+
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      const mark = getComputedStyle(document.documentElement)
+        .getPropertyValue('--color-theme-mark')
+        .trim();
+      if (mark) metaTheme.setAttribute('content', mark);
+    }
+  }
+
+  function readStoredTheme(): ThemeId {
+    try {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      if (isTheme(stored)) return stored;
+    } catch {
+      /* ignore */
+    }
+    const current = document.documentElement.getAttribute('data-theme');
+    return isTheme(current) ? current : 'neher';
+  }
+
+  applyTheme(readStoredTheme());
+
+  document.querySelectorAll<HTMLButtonElement>('[data-theme-set]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = btn.dataset.themeSet ?? '';
+      if (isTheme(next)) applyTheme(next);
+    });
+  });
+</script>
+
+<style>
+  .theme-switcher {
+    position: fixed;
+    z-index: var(--z-fixed, 200);
+    right: 1rem;
+    bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.65rem;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid var(--color-gray-200, #e5e7eb);
+    box-shadow: var(--shadow-lg, 0 10px 15px -3px rgba(0, 0, 0, 0.1));
+    backdrop-filter: blur(8px);
+    max-width: calc(100vw - 2rem);
+  }
+
+  .theme-switcher__label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-gray-600, #4b5563);
+    white-space: nowrap;
+  }
+
+  .theme-switcher__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .theme-switcher__btn {
+    appearance: none;
+    cursor: pointer;
+    border: 1px solid var(--color-gray-300, #d1d5db);
+    background: var(--color-white, #fff);
+    color: var(--color-gray-800, #1f2937);
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1;
+    padding: 0.45rem 0.65rem;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .theme-switcher__btn:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+
+  .theme-switcher__btn.is-active,
+  .theme-switcher__btn[aria-pressed='true'] {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-white, #fff);
+  }
+
+  .theme-switcher__btn:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 480px) {
+    .theme-switcher {
+      left: 1rem;
+      right: 1rem;
+      bottom: 0.75rem;
+      justify-content: space-between;
+    }
+  }
+</style>

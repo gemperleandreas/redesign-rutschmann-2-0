@@ -7,7 +7,7 @@ import type { NavItem } from '@lib/types';
   <div class="container">
     <a href="/" class="logo" aria-label="Neher Insektenschutz Homepage">
       <svg width="120" height="40" viewBox="0 0 120 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <text x="10" y="28" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#78BE20">NEHER</text>
+        <text x="10" y="28" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="currentColor">NEHER</text>
       </svg>
       <span class="sr-only">Neher Insektenschutz Schweiz – Startseite</span>
     </a>
@@ -204,11 +204,13 @@ import type { NavItem } from '@lib/types';
     display: flex;
     align-items: center;
     text-decoration: none;
+    color: var(--color-theme-mark, var(--color-primary));
     transition: var(--transition-base);
   }
 
   .logo:hover {
     opacity: 0.8;
+    color: var(--color-theme-mark, var(--color-primary));
   }
 
   .main-nav {

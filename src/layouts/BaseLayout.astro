@@ -1,7 +1,9 @@
 ---
 import Header from '@components/Header.astro';
 import Footer from '@components/Footer.astro';
+import ThemeSwitcher from '@components/ThemeSwitcher.astro';
 import '@styles/tokens.css';
+import '@styles/themes.css';
 import '@styles/global.css';
 import type { SEOData, StructuredData } from '@lib/types';
 
@@ -53,13 +55,24 @@ const schemaBlocks: StructuredData[] = [
 ---
 
 <!DOCTYPE html>
-<html lang="de-CH">
+<html lang="de-CH" data-theme="neher">
   <head>
     <meta charset="utf-8" />
+    <script is:inline>
+      (function () {
+        try {
+          var key = 'rs-design-theme';
+          var stored = localStorage.getItem(key);
+          if (stored === 'neher' || stored === 'rutschmann' || stored === 'internorm') {
+            document.documentElement.setAttribute('data-theme', stored);
+          }
+        } catch (e) { /* ignore */ }
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#5c9330" />
+    <meta name="theme-color" content="#78be20" />
     <meta name="format-detection" content="telephone=yes" />
     
     <!-- SEO Meta Tags -->
@@ -110,6 +123,7 @@ const schemaBlocks: StructuredData[] = [
       <slot />
     </main>
     <Footer />
+    <ThemeSwitcher />
   </body>
 </html>
 
@@ -131,8 +145,12 @@ const schemaBlocks: StructuredData[] = [
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    background-color: var(--color-white);
+    background-color: var(--color-bg-primary, var(--color-white));
     color: var(--color-gray-700);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-headings);
   }
 
   main {
@@ -232,7 +250,7 @@ const schemaBlocks: StructuredData[] = [
   }
 
   a:hover {
-    color: var(--color-primary-dark);
+    color: var(--link-hover-color, var(--color-primary-dark));
   }
 
   img {
