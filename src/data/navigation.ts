@@ -10,6 +10,11 @@ export const mainNavigation: NavItem[] = [
     label: 'Startseite',
     href: '/',
     ariaLabel: 'Zur Startseite'
+  },
+  {
+    label: 'Startseite 2',
+    href: '/startseite-2/',
+    ariaLabel: 'Zur Startseite 2'
   }
 ];
 
@@ -17,7 +22,8 @@ export const footerNavigation: FooterNavigation = {
   schnellzugriff: {
     title: 'Schnellzugriff',
     links: [
-      { label: 'Startseite', href: '/' }
+      { label: 'Startseite', href: '/' },
+      { label: 'Startseite 2', href: '/startseite-2/' }
     ]
   },
   produktseiten: {

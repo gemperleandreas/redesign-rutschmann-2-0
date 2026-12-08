@@ -1,0 +1,777 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import type { SEOData, StructuredData } from '@lib/types';
+
+const seoData: SEOData = {
+  title: 'Startseite 2 – Rutschmann Redesign Demo',
+  description:
+    'Sinnvolle Kopie der Live-Startseite von Rutschmann.swiss: Insektenschutz und Lichtschachtabdeckungen – Beratung, Produktion und Montage aus einer Hand.',
+  keywords:
+    'Rutschmann, Insektenschutz Schweiz, Fliegengitter nach Mass, Lichtschachtabdeckung, Blitzofferte, Ellikon',
+  canonical: 'https://gemperleandreas.github.io/redesign-rutschmann-2-0/startseite-2/',
+  openGraph: {
+    type: 'website',
+    title: 'Startseite 2 – Rutschmann Redesign Demo',
+    description:
+      'Insektenschutz nach Mass – seit über 30 Jahren. Von der Beratung über die Produktion bis zur Montage.',
+    image: '/img/rutschmann/headerbild-rutschmann-ag-breit.jpg',
+    imageAlt: 'Headerbild Rutschmann AG – Insektenschutz'
+  }
+};
+
+const structuredData: StructuredData[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: 'Startseite 2 – Rutschmann Redesign Demo',
+    url: 'https://gemperleandreas.github.io/redesign-rutschmann-2-0/startseite-2/',
+    inLanguage: 'de-CH',
+    isPartOf: {
+      '@type': 'WebSite',
+      name: 'Rutschmann Redesign Demo',
+      url: 'https://gemperleandreas.github.io/redesign-rutschmann-2-0/'
+    }
+  }
+];
+
+const products = [
+  {
+    title: 'Spannrahmen',
+    subtitle: 'Einfaches Montieren ohne zu Bohren',
+    description:
+      'Massgefertigte Insektenschutzlösung für Fenster – ohne Bohren montierbar und wieder aushängbar. Ideal für Mietobjekte, mit Transpatec-Gewebe für optimalen Licht- und Luftdurchlass.',
+    image: '/img/spannrahmen_header.webp',
+    href: 'https://rutschmann.swiss/insektenschutz/',
+    cta: 'Zum Spannrahmen'
+  },
+  {
+    title: 'Rollo',
+    subtitle: 'Sie haben die freie Wahl.',
+    description:
+      'Insektenschutz-Rollo für Fensterläden – aussen ohne Bohren montiert. Mit einem Handgriff auf- oder abrollen, zuverlässige Abdichtung und hoher Luftdurchlass.',
+    image: '/img/rollo_fenster_header.webp',
+    href: 'https://rutschmann.swiss/insektenschutz/',
+    cta: 'Zum Rollo'
+  },
+  {
+    title: 'Schiebeanlage',
+    subtitle: 'Modernes Design mit perfekter Durchsicht',
+    description:
+      'Robuster Insektenschutz für grosse Öffnungen: Wintergärten, Hebe-Schiebetüren, Balkone und Terrassentüren – ein- bis mehrflügelig.',
+    image: '/img/schiebeanlage_header.webp',
+    href: 'https://rutschmann.swiss/insektenschutz/',
+    cta: 'Zur Schiebeanlage'
+  },
+  {
+    title: 'Plissee',
+    subtitle: 'Ausgereifte, begeisternde Technik.',
+    description:
+      'Nur 22 mm Einbautiefe, reissfeste Spannkordeln und flache Führungsschiene – ideal für Hebe-Schiebetüren und barrierefreien Zugang.',
+    image: '/img/plissee_header.webp',
+    href: 'https://rutschmann.swiss/insektenschutz/',
+    cta: 'Zum Plissee'
+  },
+  {
+    title: 'Pendeltür',
+    subtitle: 'Der praktische Insektenschutz',
+    description:
+      'Öffnet sanft in beide Richtungen und schliesst automatisch – ideal für Haushalte mit Kindern und Tieren oder wenn keine Hand frei ist.',
+    image: '/img/pendeltuer_header.webp',
+    href: 'https://rutschmann.swiss/insektenschutz/',
+    cta: 'Zur Pendeltür'
+  },
+  {
+    title: 'Drehrahmentür',
+    subtitle: 'Stabile Lösung für effektiven Insektenschutz',
+    description:
+      'Flexible, stabile Lösung für Balkon- und Terrassentüren mit robusten Profilen und Metallscharnieren – optional mit Türschliesser.',
+    image: '/img/drehtuer_header.webp',
+    href: 'https://rutschmann.swiss/insektenschutz/',
+    cta: 'Zur Drehrahmentür'
+  },
+  {
+    title: 'Lichtschacht',
+    subtitle: 'Nie mehr Lichtschacht reinigen',
+    description:
+      'Schutz vor Laub, Schmutz und Ungeziefer – formschön, wetterbeständig und trittsicher. Auf bestehenden Rosten oder als Komplettlösung.',
+    image: '/img/lichtschacht_lisa_header.webp',
+    href: 'https://rutschmann.swiss/lichtschachtabdeckungen/',
+    cta: 'Zu den Lichtschachtabdeckungen'
+  },
+  {
+    title: 'Pendelfenster',
+    subtitle: 'Flexibler Insektenschutz für Fenster',
+    description:
+      'Öffnet in beide Richtungen und schliesst automatisch dank Drehstabfedersystem – ideal für häufig genutzte Fenster.',
+    image: '/img/pendelfenster_header.webp',
+    href: 'https://rutschmann.swiss/insektenschutz/',
+    cta: 'Zum Pendelfenster'
+  },
+  {
+    title: 'Elektrorollo',
+    subtitle: 'Der luxuriöse Insektenschutz',
+    description:
+      'Bedienung per Wandschalter oder Funk – integrierbar in BUS, KNX und Tahoma. ZIP-Technologie hält das Gewebe auch bei Wind stabil.',
+    image: '/img/elektrorollo_header.webp',
+    href: 'https://rutschmann.swiss/insektenschutz/',
+    cta: 'Zum Elektrorollo'
+  }
+];
+
+const testimonials = [
+  {
+    title: 'Kaum sichtbar und einfach zu bedienen',
+    text: 'Vielen Dank für Ihre Arbeit und das tolle Ergebnis. Wir sind sehr zufrieden und sogar begeistert. Ich finde die Insektennetze genial – man sieht sie kaum und sie lassen sich perfekt bedienen. J. LM'
+  },
+  {
+    title: 'Fachlich und menschlich überzeugt',
+    text: 'Sämtliche Ihrer Mitarbeiter haben uns fachlich und menschlich bestens betreut. Die Freundlichkeit war immer spürbar. Besonders auch Ihre Monteure sind uns positiv aufgefallen.'
+  },
+  {
+    title: 'Absolute Spitzenklasse',
+    text: 'Ich bin zu 100% begeistert von der Leistung, der Freundlichkeit, der Kompetenz und der Qualität. Mehr geht nicht. Absolute Spitzenklasse!! F.L.B'
+  }
+];
+---
+
+<BaseLayout seoData={seoData} structuredData={structuredData} class="page-startseite-2">
+  <!-- Hero: einzelnes Bild in den Massen des Live-Sliders (800 × 1920 Desktop) -->
+  <section class="rs-hero" aria-label="Willkommen bei Rutschmann">
+    <div class="rs-hero__frame">
+      <div class="rs-hero__media">
+        <img
+          src="/img/rutschmann/headerbild-rutschmann-ag-breit.jpg"
+          alt="Insektenschutz und Ausstellung der Rutschmann AG"
+          width="2400"
+          height="941"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
+      <div class="rs-hero__content">
+        <h1 class="rs-hero__title">
+          Insektenschutz nach Mass –
+          <br />Seit über 30 Jahren
+        </h1>
+        <p class="rs-hero__lead">
+          Von der Beratung über die Produktion bis zur Montage – alles aus einer Hand.
+          Qualität auf die Sie sich verlassen können.
+        </p>
+        <a class="rs-hero__cta" href="https://rutschmann.swiss/blitzofferte/uebersicht/">
+          Zur Blitzofferte
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="rs-notice" aria-labelledby="rs-hagel-title">
+      <div class="rs-container">
+        <h2 id="rs-hagel-title">Hagelschaden? Bitte nutzen Sie unser Schaden-Formular</h2>
+        <p>
+          Aufgrund des Hagelereignisses vom Freitag, 28. August 2026, erreichen uns derzeit sehr viele
+          telefonische Schadensmeldungen. Sie unterstützen uns bei einer schnellen Bearbeitung, indem Sie
+          dieses Formular vollständig ausfüllen. Wir melden uns anschliessend so schnell wie möglich.
+        </p>
+        <a class="rs-link" href="https://rutschmann.swiss/">Zum Schaden-Formular (Live)</a>
+      </div>
+    </section>
+
+    <section class="rs-offer" aria-labelledby="rs-offer-title">
+      <div class="rs-container rs-offer__grid">
+        <div class="rs-offer__text">
+          <h2 id="rs-offer-title">Benötigen Sie ein Angebot? Nachhaltig, einfach und zeitgemäss!</h2>
+          <p>
+            Insektenschutzgitter nach Mass in 33 Standardfarben – individuell, hochwertig und perfekt
+            abgestimmt auf Ihre Architektur – ohne Aufpreis.
+          </p>
+          <p>
+            Für besonders exklusive Projekte stehen Ihnen über 2000 weitere Farben zur Verfügung –
+            grenzenlos und individuell – fragen Sie uns einfach an.
+          </p>
+          <p>Wir beraten und unterstützen Sie gerne bei Ihrem Projekt! Kontaktieren Sie uns noch heute.</p>
+          <a class="rs-btn" href="https://rutschmann.swiss/blitzofferte/uebersicht/">Zur Blitzofferte</a>
+          <p class="rs-offer__note">
+            <a class="rs-link" href="https://rutschmann.swiss/">
+              Erfahren Sie mehr dazu, wieso unsere Blitzofferte so nachhaltig ist!
+            </a>
+          </p>
+        </div>
+        <div class="rs-offer__media">
+          <img
+            src="/img/rutschmann/standardfarben-faecher.png"
+            alt="Fächer mit 33 Standardfarben für Insektenschutz"
+            width="500"
+            height="500"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="rs-promo" aria-labelledby="rs-promo-title">
+      <div class="rs-container">
+        <h2 id="rs-promo-title">10% Winter-Rabatt auf Insektenschutzgitter</h2>
+        <p>
+          Profitieren Sie ab dem 15. Oktober von 10% Winter-Rabatt auf unser Insektenschutz-Sortiment.
+          (Aktionspreise sind ausgeschlossen)
+        </p>
+        <p>
+          Rüsten Sie sich bereits jetzt auf den kommenden Sommer und geniessen diesen ohne lästige
+          Insekten im Haus.
+        </p>
+        <a class="rs-btn rs-btn--dark" href="https://rutschmann.swiss/insektenschutz/">Zum Insektenschutz</a>
+      </div>
+    </section>
+
+    <section class="rs-about" aria-labelledby="rs-about-title">
+      <div class="rs-container rs-about__grid">
+        <div class="rs-about__media">
+          <img
+            src="/img/rutschmann/familie-rutschmann.jpg"
+            alt="Familie Rutschmann"
+            width="1920"
+            height="1280"
+            loading="lazy"
+          />
+        </div>
+        <div class="rs-about__text">
+          <h2 id="rs-about-title">
+            Ihr Schweizer Familienunternehmen mit Tradition und eigener Produktion für Insektenschutz
+          </h2>
+          <h3>Schweizer Nr.1 – Seit 1993!</h3>
+          <p class="rs-about__motto">Unser Motto Service vor Ort…statt world wide weg</p>
+          <p>
+            Wir sind die Rutschmann AG, ein Schweizer Familienunternehmen mit Tradition und eigener
+            Produktion in Ellikon an der Thur. Seit unserer Gründung bieten wir massgefertigte
+            Fliegengitter, Mückengitter und Insektenschutzlösungen an. Besuchen Sie die grösste
+            Insektenschutz-Ausstellung der Schweiz vor Ort und überzeugen Sie sich von unserer Auswahl.
+          </p>
+          <p class="rs-about__sign">Reto, Andrea, Corinna &amp; Rolf Rutschmann</p>
+          <p class="rs-about__welcome">Wir freuen uns auf Sie.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="rs-usps" aria-label="Vorteile">
+      <div class="rs-container rs-usps__grid">
+        <article class="rs-usp">
+          <h3>Gratisversand in der ganzen Schweiz</h3>
+          <p>Lichtschachtabdeckungen und Insektenschutzgitter – portofrei geliefert.</p>
+        </article>
+        <article class="rs-usp">
+          <h3>25% Rabatt bei Selbstmontage</h3>
+          <p>Auf alle Lichtschachtabdeckungen, wenn Sie selbst montieren.</p>
+        </article>
+        <article class="rs-usp">
+          <h3>Grösste permanente Ausstellung</h3>
+          <p>Insektenschutz live erleben – in Ellikon an der Thur.</p>
+          <a class="rs-link" href="https://rutschmann.swiss/ueber-uns/ausstellung/">Zur Ausstellung</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="rs-products" aria-labelledby="rs-products-title">
+      <div class="rs-container">
+        <h2 id="rs-products-title">Unsere Lösungen</h2>
+        <div class="rs-products__grid">
+          {products.map((product) => (
+            <article class="rs-product">
+              <a class="rs-product__image" href={product.href}>
+                <img src={product.image} alt={product.title} loading="lazy" width="640" height="400" />
+              </a>
+              <div class="rs-product__body">
+                <h3>
+                  <a href={product.href}>{product.title}</a>
+                </h3>
+                <h4>{product.subtitle}</h4>
+                <p>{product.description}</p>
+                <a class="rs-btn rs-btn--block" href={product.href}>{product.cta}</a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="rs-testimonials" aria-labelledby="rs-testimonials-title">
+      <div class="rs-container">
+        <h2 id="rs-testimonials-title">Kundenmeinungen</h2>
+        <div class="rs-testimonials__grid">
+          {testimonials.map((item) => (
+            <blockquote class="rs-quote">
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </blockquote>
+          ))}
+        </div>
+        <p class="rs-testimonials__more">
+          <a class="rs-link" href="https://rutschmann.swiss/">Weitere Stimmen auf rutschmann.swiss</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="rs-contact-strip" aria-labelledby="rs-contact-title">
+      <div class="rs-container rs-contact-strip__grid">
+        <div>
+          <h2 id="rs-contact-title">Rutschmann AG</h2>
+          <p>Mückengitter nach Mass<br />Uesslingerstrasse 22<br />CH-8548 Ellikon an der Thur / ZH</p>
+          <p>
+            Tel: <a class="rs-link" href="tel:+41523690069">052 369 00 69</a><br />
+            <a class="rs-link" href="https://rutschmann.swiss/kontakt/">Kontakt aufnehmen</a>
+          </p>
+        </div>
+        <div>
+          <h3>Öffnungszeiten</h3>
+          <p>
+            Mo – Do 7:30 – 11:45 Uhr | 13:00 – 16:45 Uhr<br />
+            Fr 7:30 – 11:45 Uhr | 13:00 – 16:00 Uhr
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style is:global>
+  .page-startseite-2 {
+    --rs-accent: #ee2329;
+    --rs-text: #444444;
+    --rs-heading: #333333;
+    --rs-muted: #fafafa;
+    --rs-promo: #fff6aa;
+    --rs-content: 1160px;
+    --rs-hero-h: 800px;
+    --rs-hero-h-mobile: 720px;
+    color: var(--rs-text);
+  }
+
+  .page-startseite-2 h1,
+  .page-startseite-2 h2,
+  .page-startseite-2 h3,
+  .page-startseite-2 h4 {
+    color: var(--rs-heading);
+    font-family: 'Open Sans', 'Roboto', Helvetica, Arial, sans-serif;
+    font-weight: 700;
+  }
+
+  .page-startseite-2 p,
+  .page-startseite-2 a,
+  .page-startseite-2 li {
+    font-family: 'Open Sans', 'Roboto', Helvetica, Arial, sans-serif;
+  }
+</style>
+
+<style>
+  .rs-container {
+    max-width: var(--rs-content);
+    margin: 0 auto;
+    padding: 0 20px;
+    width: 100%;
+  }
+
+  /* Live-Slider-Masse: Grid 1920 × 800 (Desktop), Modulhöhe 800 / mobil 720 */
+  .rs-hero {
+    background: #ff3a2d;
+    width: 100%;
+  }
+
+  .rs-hero__frame {
+    position: relative;
+    width: min(100%, 1920px);
+    margin: 0 auto;
+    height: var(--rs-hero-h);
+    overflow: hidden;
+  }
+
+  .rs-hero__media,
+  .rs-hero__media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .rs-hero__media img {
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+
+  .rs-hero__content {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    max-width: 700px;
+    padding: 115px 0 0 clamp(16px, 8vw, 288px);
+    color: #000;
+  }
+
+  .rs-hero__title {
+    margin: 0 0 1rem;
+    font-size: 40px;
+    line-height: 45px;
+    font-weight: 700;
+    color: #000 !important;
+    background: rgba(255, 255, 255, 0.65);
+    padding: 29px;
+    display: inline-block;
+  }
+
+  .rs-hero__lead {
+    margin: 0 0 1.5rem;
+    max-width: 594px;
+    font-size: 28px;
+    line-height: 32px;
+    font-weight: 400;
+    color: #000;
+    background: rgba(255, 255, 255, 0.65);
+    padding: 20px;
+  }
+
+  .rs-hero__cta {
+    display: inline-block;
+    background: #fff;
+    color: #000;
+    text-decoration: none;
+    font-size: 17px;
+    line-height: 19px;
+    font-weight: 600;
+    padding: 13px 39px;
+    border: 0;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  .rs-hero__cta:hover {
+    background: #000;
+    color: #fff;
+  }
+
+  .rs-notice {
+    padding: 45px 0;
+  }
+
+  .rs-notice h2 {
+    font-size: 20px;
+    margin: 0 0 0.75rem;
+  }
+
+  .rs-offer {
+    background: var(--rs-muted);
+    padding: 50px 0 30px;
+  }
+
+  .rs-offer__grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .rs-offer h2 {
+    font-size: 28px;
+    font-weight: 400;
+    margin: 0 0 1rem;
+  }
+
+  .rs-offer__media img {
+    width: 100%;
+    max-width: 360px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .rs-offer__note {
+    margin-top: 1rem;
+  }
+
+  .rs-promo {
+    background: var(--rs-promo);
+    padding: 40px 0;
+  }
+
+  .rs-promo h2 {
+    font-size: 28px;
+    font-weight: 400;
+    margin: 0 0 0.75rem;
+  }
+
+  .rs-about {
+    padding: 50px 0 30px;
+    background: #fff;
+  }
+
+  .rs-about__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .rs-about__media img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .rs-about h2 {
+    font-size: 28px;
+    margin: 0 0 0.75rem;
+  }
+
+  .rs-about h3 {
+    font-size: 22px;
+    font-weight: 400;
+    margin: 0 0 0.5rem;
+  }
+
+  .rs-about__motto {
+    font-weight: 600;
+  }
+
+  .rs-about__sign {
+    margin-top: 1rem;
+    font-weight: 600;
+  }
+
+  .rs-about__welcome {
+    color: var(--rs-accent);
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+
+  .rs-usps {
+    background: var(--rs-muted);
+    padding: 40px 0;
+  }
+
+  .rs-usps__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .rs-usp h3 {
+    font-size: 18px;
+    margin: 0 0 0.5rem;
+  }
+
+  .rs-products {
+    background: var(--rs-muted);
+    padding: 80px 0 50px;
+  }
+
+  .rs-products h2 {
+    font-size: 38px;
+    font-weight: 400;
+    margin: 0 0 2rem;
+  }
+
+  .rs-products__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem 1.5rem;
+  }
+
+  .rs-product {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+  }
+
+  .rs-product__image {
+    display: block;
+    overflow: hidden;
+  }
+
+  .rs-product__image img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .rs-product__body {
+    padding: 1rem 0 0;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .rs-product h3 {
+    font-size: 22px;
+    margin: 0 0 0.35rem;
+  }
+
+  .rs-product h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .rs-product h3 a:hover {
+    color: var(--rs-accent);
+  }
+
+  .rs-product h4 {
+    font-size: 18px;
+    margin: 0 0 0.75rem;
+  }
+
+  .rs-product p {
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 0 0 1rem;
+    flex: 1;
+  }
+
+  .rs-testimonials {
+    background: var(--rs-muted);
+    padding: 50px 0;
+  }
+
+  .rs-testimonials h2 {
+    font-size: 38px;
+    font-weight: 400;
+    margin: 0 0 1.5rem;
+  }
+
+  .rs-testimonials__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .rs-quote {
+    margin: 0;
+    background: #fff;
+    padding: 1.25rem;
+  }
+
+  .rs-quote h3 {
+    font-size: 18px;
+    margin: 0 0 0.75rem;
+  }
+
+  .rs-quote p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .rs-testimonials__more {
+    margin-top: 1.5rem;
+  }
+
+  .rs-contact-strip {
+    background: #444;
+    color: #ccc;
+    padding: 50px 0;
+  }
+
+  .rs-contact-strip h2,
+  .rs-contact-strip h3 {
+    color: #fff !important;
+    margin: 0 0 0.75rem;
+  }
+
+  .rs-contact-strip__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .rs-contact-strip .rs-link {
+    color: #fff;
+  }
+
+  .rs-btn {
+    display: inline-block;
+    background: #444;
+    color: #fff;
+    text-decoration: none;
+    font-size: 19px;
+    line-height: 21px;
+    font-weight: 700;
+    padding: 12px 22px;
+    border: 4px solid #444;
+    border-radius: 0;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  .rs-btn:hover {
+    background: #fff;
+    color: #444;
+  }
+
+  .rs-btn--dark {
+    background: #222;
+    border-color: #222;
+  }
+
+  .rs-btn--block {
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+    margin-top: auto;
+  }
+
+  .rs-link {
+    color: var(--rs-accent);
+    text-decoration: underline;
+  }
+
+  .rs-link:hover {
+    color: #f50010;
+  }
+
+  @media (max-width: 1024px) {
+    .rs-offer__grid,
+    .rs-about__grid,
+    .rs-usps__grid,
+    .rs-testimonials__grid,
+    .rs-contact-strip__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .rs-products__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .rs-hero__frame {
+      height: var(--rs-hero-h-mobile);
+    }
+
+    .rs-hero__content {
+      padding: 2rem 1rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      max-width: none;
+    }
+
+    .rs-hero__title {
+      font-size: 24px;
+      line-height: 28px;
+      padding: 18px;
+    }
+
+    .rs-hero__lead {
+      font-size: 21px;
+      line-height: 28px;
+      padding: 18px;
+    }
+
+    .rs-products__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .rs-products h2,
+    .rs-testimonials h2 {
+      font-size: 28px;
+    }
+  }
+</style>
